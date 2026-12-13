@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Purr-fect Wedding of Dicky & April 🐾</title>
+    <title>The Purr-fect Wedding of Leo & Bella 🐾</title>
     
     <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,11 +36,11 @@
         }
     </script>
 
-    <!-- Three.js, Tone.js, & QRious -->
+    <!-- Three.js, Tone.js, QRious, Supabase & BlazeFace -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
-    <!-- TensorFlow.js & BlazeFace (Ultra-Ringan, Anti-Lag & Mendukung Multi-Wajah / Keluarga) -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.17.0/dist/tf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/blazeface@0.1.0/dist/blazeface.min.js"></script>
 
@@ -65,7 +65,7 @@
 
         /* Efek Kartu 4D Tilt & Glassmorphism */
         .card-4d {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             border: 1.5px solid rgba(212, 175, 55, 0.45);
@@ -123,7 +123,6 @@
             background: linear-gradient(90deg, transparent, #D97D54, transparent);
         }
 
-        /* Animasi Telinga & Ekor Kucing SVG */
         @keyframes earTwitchLeft {
             0%, 90%, 100% { transform: rotate(0deg); }
             93% { transform: rotate(-14deg); }
@@ -218,7 +217,7 @@
     <!-- Elemen Audio MP3/WAV/OGG Kustom -->
     <audio id="custom-bg-audio" loop preload="auto"></audio>
 
-    <!-- Canvas 3D/4D Latar Belakang (Bola Benang Wol, Lonceng & Kepala Kucing 3D) -->
+    <!-- Canvas 3D/4D Latar Belakang -->
     <canvas id="bg-canvas-3d"></canvas>
 
     <!-- Notifikasi Toast Pengganti Alert -->
@@ -231,17 +230,15 @@
     <!-- 1. LAYAR PEMBUKA (COVER / SPLASH SCREEN)   -->
     <!-- ========================================== -->
     <section id="cover-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gradient-to-b from-catCream via-catPeach to-catCream px-4 text-center transition-all duration-1000">
-        <!-- Bingkai Ornamen Sudut -->
         <div class="absolute inset-3 sm:inset-6 border-2 border-catGold/50 rounded-3xl pointer-events-none"></div>
 
         <!-- Ilustrasi Sepasang Kucing Pengantin Animasi -->
         <div class="w-44 h-44 sm:w-52 sm:h-52 mb-3 drop-shadow-xl">
             <svg viewBox="0 0 220 180" class="w-full h-full overflow-visible">
-                <!-- Ekor Kucing -->
                 <path class="cat-tail" d="M40,130 Q10,100 25,75" fill="none" stroke="#3D2C2E" stroke-width="8" stroke-linecap="round"/>
                 <path class="cat-tail" d="M180,130 Q210,100 195,75" fill="none" stroke="#D97D54" stroke-width="8" stroke-linecap="round"/>
                 
-                <!-- Kucing Mempelai Pria (Kiri - Tuxedo Cat) -->
+                <!-- Kucing Mempelai Pria -->
                 <g transform="translate(25, 25)">
                     <polygon class="cat-ear-left" points="25,45 30,10 55,35" fill="#3D2C2E" stroke="#D4AF37" stroke-width="2"/>
                     <polygon class="cat-ear-right" points="85,45 80,10 55,35" fill="#3D2C2E" stroke="#D4AF37" stroke-width="2"/>
@@ -250,7 +247,6 @@
                     <circle cx="43" cy="53" r="4" fill="#FFD166"/>
                     <circle cx="67" cy="53" r="4" fill="#FFD166"/>
                     <polygon points="52,61 58,61 55,65" fill="#F4A28C"/>
-                    <!-- Topi Sulap Mini & Dasi Kupu-kupu -->
                     <rect x="42" y="4" width="26" height="16" rx="2" fill="#1E1E1E" stroke="#D4AF37" stroke-width="1.5"/>
                     <rect x="36" y="18" width="38" height="4" rx="2" fill="#1E1E1E"/>
                     <polygon points="45,96 55,102 45,108" fill="#D97D54"/>
@@ -262,7 +258,7 @@
                     <animateTransform attributeName="transform" type="scale" values="1;1.2;1" dur="1.5s" repeatCount="indefinite" additive="sum"/>
                 </path>
 
-                <!-- Kucing Mempelai Wanita (Kanan - Cream Calico Cat) -->
+                <!-- Kucing Mempelai Wanita -->
                 <g transform="translate(85, 25)">
                     <polygon class="cat-ear-left" points="25,45 30,10 55,35" fill="#FFFDF9" stroke="#D97D54" stroke-width="2"/>
                     <polygon class="cat-ear-right" points="85,45 80,10 55,35" fill="#D97D54" stroke="#D97D54" stroke-width="2"/>
@@ -270,7 +266,6 @@
                     <path d="M40,56 Q44,51 48,56" fill="none" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
                     <path d="M62,56 Q66,51 70,56" fill="none" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
                     <polygon points="52,61 58,61 55,65" fill="#F4A28C"/>
-                    <!-- Mahkota Bunga -->
                     <circle cx="45" cy="24" r="5" fill="#D97D54"/>
                     <circle cx="55" cy="22" r="6" fill="#D4AF37"/>
                     <circle cx="65" cy="24" r="5" fill="#8A9A86"/>
@@ -282,13 +277,12 @@
         <h1 id="cover-couple-title" class="font-serif text-5xl sm:text-6xl font-bold text-catEspresso mb-2">Leo & Bella</h1>
         <p class="text-sm text-catEspresso/80 mb-5">Sabtu, 20 Desember 2026</p>
 
-        <!-- Kartu Nama Tamu -->
         <div class="bg-white/85 backdrop-blur-md border-2 border-catGold/50 rounded-2xl px-6 py-4 mb-6 max-w-sm w-full shadow-lg">
             <p class="text-xs text-catEspresso/70 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
             <h2 id="guest-name-display" class="text-lg font-bold text-catEspresso">Tamu Spesial & Pencinta Kucing</h2>
         </div>
 
-        <button id="btn-open-invitation" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-catEspresso text-catCream font-semibold shadow-xl hover:bg-catTerracotta transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
+        <button id="btn-open-invitation" type="button" class="group relative inline-flex items-center gap-3 px-8 py-4 rounded-full bg-catEspresso text-catCream font-semibold shadow-xl hover:bg-catTerracotta transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer">
             <i class="fa-solid fa-paw text-catGold group-hover:rotate-12 transition-transform"></i>
             <span>Buka Undangan</span>
         </button>
@@ -324,13 +318,13 @@
 
         <!-- Kontrol Melayang (Setup Studio, Musik, & Suara Meow) -->
         <div class="fixed top-4 right-4 z-40 flex flex-col gap-2.5">
-            <button id="btn-open-setup" title="Setup Undangan & Bagikan" class="w-11 h-11 rounded-full bg-catEspresso text-catGold shadow-xl border-2 border-catGold flex items-center justify-center hover:scale-110 transition cursor-pointer">
+            <button id="btn-open-setup" type="button" title="Setup Undangan & Bagikan" class="w-11 h-11 rounded-full bg-catEspresso text-catGold shadow-xl border-2 border-catGold flex items-center justify-center hover:scale-110 transition cursor-pointer">
                 <i class="fa-solid fa-sliders"></i>
             </button>
-            <button id="btn-music-toggle" title="Putar/Jeda Musik" class="w-11 h-11 rounded-full bg-white/95 backdrop-blur shadow-lg border-2 border-catTerracotta/40 text-catTerracotta flex items-center justify-center hover:scale-110 transition cursor-pointer">
+            <button id="btn-music-toggle" type="button" title="Putar/Jeda Musik" class="w-11 h-11 rounded-full bg-white/95 backdrop-blur shadow-lg border-2 border-catTerracotta/40 text-catTerracotta flex items-center justify-center hover:scale-110 transition cursor-pointer">
                 <i id="music-icon" class="fa-solid fa-music"></i>
             </button>
-            <button id="btn-meow-sfx" title="Panggil Kucing (Meow!)" class="w-11 h-11 rounded-full bg-catTerracotta text-white shadow-lg border-2 border-white flex items-center justify-center hover:scale-110 active:rotate-12 transition cursor-pointer">
+            <button id="btn-meow-sfx" type="button" title="Panggil Kucing (Meow!)" class="w-11 h-11 rounded-full bg-catTerracotta text-white shadow-lg border-2 border-white flex items-center justify-center hover:scale-110 active:rotate-12 transition cursor-pointer">
                 <i class="fa-solid fa-cat"></i>
             </button>
         </div>
@@ -350,7 +344,7 @@
                     "Cinta itu seperti kucing; ia datang dengan lembut, menghangatkan hati di hari yang dingin, dan menjadikan setiap sudut rumah terasa penuh makna."
                 </div>
 
-                <!-- Tombol Interaktif: Hujan Cinta & Paw Confetti (Love Counter) -->
+                <!-- Tombol Interaktif: Hujan Cinta & Paw Confetti -->
                 <div class="mt-6 pt-4 border-t border-catTerracotta/20 flex flex-col items-center gap-2">
                     <button type="button" onclick="triggerLoveConfetti()" class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-gradient-to-r from-catTerracotta to-catGold text-white font-bold text-xs sm:text-sm shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
                         <i class="fa-solid fa-heart animate-bounce"></i>
@@ -446,54 +440,20 @@
         <!-- 5. DETAIL JADWAL ACARA, GOOGLE MAPS & LIVE STREAMING -->
         <section id="sec-event" class="reveal-4d space-y-6">
             <div class="text-center">
-                <span class="text-catTerracotta text-xl">🐾</span>
+                <span class="text-catTerracotta text-2xl">🐾📅🐾</span>
                 <h2 class="font-serif text-3xl sm:text-4xl font-bold text-catEspresso">Rangkaian Acara</h2>
+                <p class="text-xs text-catEspresso/75 mt-1">Klik tombol Google Maps pada masing-masing acara untuk petunjuk arah</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <!-- Akad Nikah -->
-                <div class="card-4d rounded-3xl p-6 shadow-lg border-t-4 border-t-catTerracotta">
-                    <div class="card-4d-inner">
-                        <div class="w-12 h-12 rounded-2xl bg-catPeach text-catTerracotta flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-ring"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-catEspresso mb-2">Akad Nikah</h3>
-                        <div class="space-y-2 text-sm text-catEspresso/85 mb-4">
-                            <p><i class="fa-regular fa-calendar text-catTerracotta w-5"></i> Sabtu, 20 Desember 2026</p>
-                            <p><i class="fa-regular fa-clock text-catTerracotta w-5"></i> 08.00 – 10.00 WIB</p>
-                            <p><i class="fa-solid fa-location-dot text-catTerracotta w-5"></i> <span id="display-akad-loc">Masjid Agung Al-Azhar, Jakarta Selatan</span></p>
-                        </div>
-                    </div>
-                </div>
+            <div id="events-grid-container" class="grid grid-cols-1 sm:grid-cols-2 gap-6"></div>
 
-                <!-- Resepsi & Cat Garden Party -->
-                <div class="card-4d rounded-3xl p-6 shadow-lg border-t-4 border-t-catGold">
-                    <div class="card-4d-inner">
-                        <div class="w-12 h-12 rounded-2xl bg-catPeach text-catTerracotta flex items-center justify-center text-xl mb-4">
-                            <i class="fa-solid fa-champagne-glasses"></i>
-                        </div>
-                        <h3 class="font-serif text-2xl font-bold text-catEspresso mb-2">Resepsi & Garden Party</h3>
-                        <div class="space-y-2 text-sm text-catEspresso/85 mb-4">
-                            <p><i class="fa-regular fa-calendar text-catTerracotta w-5"></i> Sabtu, 20 Desember 2026</p>
-                            <p><i class="fa-regular fa-clock text-catTerracotta w-5"></i> 11.00 – 14.00 WIB</p>
-                            <p><i class="fa-solid fa-location-dot text-catTerracotta w-5"></i> <span id="display-resepsi-loc">Glass House Taman Menteng, Jakarta</span></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tombol Maps, Live Streaming & Dresscode -->
             <div class="card-4d rounded-3xl p-6 text-center shadow-lg space-y-4">
                 <div class="flex flex-wrap justify-center gap-3">
-                    <a href="https://maps.google.com/?q=Taman+Menteng+Jakarta" target="_blank" class="flex-1 min-w-[160px] py-3 px-5 rounded-2xl bg-catEspresso text-catCream font-semibold text-sm flex items-center justify-center gap-2 hover:bg-catTerracotta transition">
-                        <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
-                    </a>
-                    <button id="btn-live-stream" class="flex-1 min-w-[160px] py-3 px-5 rounded-2xl bg-red-600 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-red-700 transition cursor-pointer">
-                        <i class="fa-brands fa-youtube"></i> Live Streaming
+                    <button id="btn-live-stream" type="button" class="w-full sm:w-auto py-3 px-6 rounded-2xl bg-red-600 text-white font-semibold text-sm flex items-center justify-center gap-2 hover:bg-red-700 transition cursor-pointer shadow">
+                        <i class="fa-brands fa-youtube"></i> Tonton Live Streaming Acara
                     </button>
                 </div>
 
-                <!-- Dress Code & Cat Friendly Info -->
                 <div class="pt-4 border-t border-catEspresso/10">
                     <p class="text-xs font-bold uppercase tracking-wider text-catTerracotta mb-2">Dress Code: Earthy Pastel & Cat-Friendly</p>
                     <div class="flex justify-center gap-3 mb-2">
@@ -514,36 +474,30 @@
                 <h2 class="font-serif text-3xl font-bold text-catEspresso">Jejak Langkah Cinta Kami</h2>
             </div>
 
-            <div id="lovestory-timeline-container" class="relative border-l-2 border-catTerracotta/40 ml-4 space-y-6">
-                <!-- Diisi secara dinamis oleh JS -->
-            </div>
+            <div id="lovestory-timeline-container" class="relative border-l-2 border-catTerracotta/40 ml-4 space-y-6"></div>
         </section>
 
-        <!-- 6B. VIDEOGRAFI PERNIKAHAN (YOUTUBE / GOOGLE DRIVE / LOKAL) -->
+        <!-- 6B. VIDEOGRAFI PERNIKAHAN -->
         <section id="sec-videography" class="reveal-4d card-4d cat-card-ears rounded-3xl p-6 sm:p-8 shadow-xl space-y-4">
             <div class="text-center">
                 <span class="text-catTerracotta text-xl">🎬🐾</span>
                 <h2 class="font-serif text-3xl font-bold text-catEspresso">Cinema & Videografi</h2>
                 <p id="display-video-caption" class="text-xs text-catEspresso/75 mt-1">Teaser Pre-Wedding & Kisah Singkat Leo, Bella, Mochi & Boba</p>
             </div>
-            <div id="videography-player-wrapper" class="w-full aspect-video rounded-2xl overflow-hidden bg-catEspresso shadow-inner border-2 border-catGold/40 relative">
-                <!-- Player Video Dinamis (YouTube Embed / Google Drive Preview / HTML5 Video) -->
-            </div>
+            <div id="videography-player-wrapper" class="w-full aspect-video rounded-2xl overflow-hidden bg-catEspresso shadow-inner border-2 border-catGold/40 relative"></div>
         </section>
 
-        <!-- 7. GALERI PRE-WEDDING (FOTO & VIDEO DINAMIS) -->
+        <!-- 7. GALERI PRE-WEDDING -->
         <section id="sec-gallery" class="reveal-4d space-y-4">
             <div class="text-center">
                 <span class="text-catTerracotta text-xl">🐾</span>
                 <h2 class="font-serif text-3xl font-bold text-catEspresso">Momen Kebersamaan</h2>
             </div>
 
-            <div id="gallery-grid-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                <!-- Diisi secara dinamis dari state galeri -->
-            </div>
+            <div id="gallery-grid-container" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </section>
 
-        <!-- 7B. CAT AR PHOTOBOOTH & MINI MEOW PIANO (FITUR WOW INTERAKTIF) -->
+        <!-- 7B. CAT AR PHOTOBOOTH & MINI MEOW PIANO -->
         <section id="sec-interactive-fun" class="reveal-4d card-4d cat-card-ears rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
             <div class="text-center">
                 <span class="text-catTerracotta text-xl">📸🐱🎹</span>
@@ -555,17 +509,16 @@
             <div class="p-4 rounded-2xl bg-catCream border border-catTerracotta/30 text-center space-y-3">
                 <div class="relative max-w-sm mx-auto aspect-[4/3] rounded-2xl overflow-hidden bg-catEspresso border-2 border-catGold shadow-inner flex items-center justify-center">
                     <video id="ar-camera-video" autoplay playsinline muted class="hidden"></video>
-                    <!-- Canvas Live AR dengan Pelacakan Wajah Real-time -->
                     <canvas id="ar-live-canvas" class="w-full h-full object-cover hidden"></canvas>
                     
                     <div id="ar-camera-placeholder" class="text-catCream/80 p-4 space-y-2">
                         <i class="fa-solid fa-wand-magic-sparkles text-3xl text-catGold"></i>
                         <p class="text-xs font-semibold">AR Multi-Face Kucing HD (Couple & Keluarga)</p>
-                        <p class="text-[11px] opacity-75">Ringan tanpa lag! Otomatis memasang telinga kucing HD & bingkai pernikahan pada semua wajah di kamera.</p>
+                        <p class="text-[11px] opacity-75">Otomatis memasang telinga kucing HD & bingkai pernikahan pada wajah di kamera.</p>
                     </div>
                 </div>
 
-                <!-- Kontrol Filter Telinga (Aktif/Nonaktif) & Gaya Filter HD -->
+                <!-- Kontrol Filter Telinga & Gaya Filter HD -->
                 <div class="space-y-2">
                     <div class="flex items-center justify-center gap-2">
                         <button type="button" id="btn-toggle-ar-ears" onclick="toggleCatEarsFilter()" class="px-3.5 py-1.5 rounded-full bg-catTerracotta text-white font-bold text-[11px] shadow flex items-center gap-1.5 transition cursor-pointer">
@@ -589,7 +542,6 @@
                         </button>
                     </div>
 
-                    <!-- Pilihan Bingkai (Frame) & Quick Edit Nama Template Frame -->
                     <div class="pt-1 flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
                         <select id="ar-frame-style" class="px-3 py-1.5 rounded-full bg-white border border-catGold font-bold text-catEspresso cursor-pointer">
                             <option value="royal">🖼️ Frame: Royal Cat Gold</option>
@@ -610,7 +562,7 @@
                     </button>
                 </div>
 
-                <!-- Pratinjau Hasil Jepretan & Tombol Share WA / IG / Unduh -->
+                <!-- Pratinjau Hasil Jepretan -->
                 <div id="ar-result-box" class="hidden pt-3 mt-3 border-t border-catTerracotta/20 space-y-3">
                     <p class="text-xs font-bold text-catEspresso">✨ Hasil Selfie Cat Wedding Anda ✨</p>
                     <img id="ar-captured-preview" src="" alt="Hasil Selfie AR" class="max-w-[260px] mx-auto rounded-2xl border-2 border-catGold shadow-lg">
@@ -641,120 +593,155 @@
                     <button type="button" onclick="playCatPianoNote('C6', 'Meow Do!')" class="w-10 h-20 rounded-b-xl bg-catPeach border-2 border-catTerracotta shadow active:bg-catTerracotta active:text-white font-bold text-[10px] flex items-end justify-center pb-2 cursor-pointer">🐾</button>
                 </div>
             </div>
+
+            <!-- Virtual Treat Dispenser & Cat Fortune Teller -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-center">
+                <div class="p-4 rounded-2xl bg-catCream border border-catGold/50 space-y-2.5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-catEspresso">🐟 Lempar Snack untuk Mochi & Boba</p>
+                        <p class="text-[11px] text-catEspresso/70 mt-0.5">Beri cemilan virtual biar anabul makin semangat di pelaminan!</p>
+                    </div>
+                    <div class="flex justify-center gap-2">
+                        <button type="button" onclick="feedVirtualCat('🐟 Ikan Salmon')" class="px-3 py-1.5 rounded-full bg-catEspresso text-catGold font-bold text-[11px] hover:bg-catTerracotta hover:text-white transition cursor-pointer">
+                            🐟 Kasih Ikan
+                        </button>
+                        <button type="button" onclick="feedVirtualCat('🌿 Daun Catnip')" class="px-3 py-1.5 rounded-full bg-catSage text-white font-bold text-[11px] hover:brightness-110 transition cursor-pointer">
+                            🌿 Kasih Catnip
+                        </button>
+                    </div>
+                    <p class="text-[11px] font-bold text-catTerracotta">Total Snack Diterima: <span id="cat-treats-count">42</span> 🍪</p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-catCream border border-catGold/50 space-y-2.5 flex flex-col justify-between">
+                    <div>
+                        <p class="text-xs font-bold text-catEspresso">🔮 Ramalan Paw-strology Tamu</p>
+                        <p id="cat-fortune-text" class="text-[11px] italic text-catEspresso/80 mt-1">Klik tombol di bawah untuk membaca ramalan keberuntunganmu hari ini!</p>
+                    </div>
+                    <button type="button" onclick="drawCatFortune()" class="w-full py-2 rounded-full bg-gradient-to-r from-catTerracotta to-catGold text-white font-bold text-[11px] shadow hover:brightness-105 transition cursor-pointer">
+                        🐾 Buka Kartu Ramalan Kucing
+                    </button>
+                </div>
+            </div>
         </section>
 
-        <!-- 8. AMPLOP DIGITAL, QRIS & KADO PERNIKAHAN -->
-        <section id="sec-gift" class="reveal-4d card-4d cat-card-ears rounded-3xl p-8 shadow-xl space-y-6 text-center">
-            <div>
+        <!-- 8. AMPLOP DIGITAL, QRIS & KADO FISIK -->
+        <section id="sec-gift" class="reveal-4d card-4d cat-card-ears rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
+            <div class="text-center">
                 <span class="text-catTerracotta text-xl">🎁🐾</span>
-                <h2 class="font-serif text-3xl font-bold text-catEspresso">Kado & Amplop Digital</h2>
-                <p class="text-xs text-catEspresso/75 mt-1">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika ingin memberi tanda kasih, dapat melalui:</p>
+                <h2 class="font-serif text-3xl font-bold text-catEspresso">Amplop & Kado Digital</h2>
+                <p class="text-xs text-catEspresso/75 mt-1">Doa restu Anda merupakan karunia terindah bagi kami. Namun jika ingin memberi tanda kasih:</p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-left">
-                <!-- Rekening Bank -->
-                <div class="p-4 rounded-2xl bg-catCream border border-catGold/50 space-y-2 flex flex-col justify-between">
-                    <div>
-                        <span id="display-bank1-name" class="px-2.5 py-0.5 rounded-full bg-catEspresso text-catGold text-[10px] font-bold">BANK BCA</span>
-                        <p id="display-bank1-num" class="font-mono text-lg font-bold text-catEspresso mt-2">8830129485</p>
-                        <p class="text-xs text-catEspresso/75">a.n. Leonardo Pratama</p>
-                    </div>
-                    <button type="button" onclick="copyText(document.getElementById('display-bank1-num').innerText, 'Nomor Rekening')" class="w-full py-2 rounded-xl bg-catPeach text-catEspresso font-bold text-xs hover:bg-catTerracotta hover:text-white transition cursor-pointer">
-                        <i class="fa-regular fa-copy mr-1"></i> Salin Nomor Rekening
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Rekening Bank 1 -->
+                <div class="p-4 rounded-2xl bg-catCream border border-catGold/50 space-y-2">
+                    <p id="display-bank1-name" class="text-xs font-bold uppercase text-catTerracotta">BANK BCA</p>
+                    <p id="display-bank1-num" class="font-mono text-lg font-bold text-catEspresso">8830129485</p>
+                    <p class="text-xs text-catEspresso/75">a.n. Leonardo Pratama</p>
+                    <button type="button" onclick="copyText(document.getElementById('display-bank1-num').innerText, 'Nomor Rekening')" class="w-full py-2 rounded-xl bg-catEspresso text-catGold font-bold text-xs hover:bg-catTerracotta hover:text-white transition cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i> Salin No. Rekening
                     </button>
                 </div>
 
-                <!-- Alamat Kado Fisik -->
-                <div class="p-4 rounded-2xl bg-catCream border border-catGold/50 space-y-2 flex flex-col justify-between">
-                    <div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-catTerracotta text-white text-[10px] font-bold">KADO FISIK / WISHLIST</span>
-                        <p id="display-gift-address" class="text-xs text-catEspresso mt-2 leading-relaxed">Jl. Melati Indah No. 24, Kebayoran Baru, Jakarta Selatan 12160</p>
-                    </div>
-                    <button type="button" onclick="copyText(document.getElementById('display-gift-address').innerText, 'Alamat Kado')" class="w-full py-2 rounded-xl bg-catPeach text-catEspresso font-bold text-xs hover:bg-catTerracotta hover:text-white transition cursor-pointer">
-                        <i class="fa-regular fa-copy mr-1"></i> Salin Alamat Pengiriman
+                <!-- Rekening Bank 2 / E-Wallet -->
+                <div class="p-4 rounded-2xl bg-catCream border border-catGold/50 space-y-2">
+                    <p class="text-xs font-bold uppercase text-catTerracotta">BANK MANDIRI / DANA</p>
+                    <p id="display-bank2-num" class="font-mono text-lg font-bold text-catEspresso">081234567890</p>
+                    <p class="text-xs text-catEspresso/75">a.n. Isabella Permata Sari</p>
+                    <button type="button" onclick="copyText(document.getElementById('display-bank2-num').innerText, 'Nomor E-Wallet')" class="w-full py-2 rounded-xl bg-catEspresso text-catGold font-bold text-xs hover:bg-catTerracotta hover:text-white transition cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i> Salin No. E-Wallet
                     </button>
                 </div>
             </div>
 
-            <!-- Kartu QRIS Digital -->
-            <div id="qris-gift-card" class="max-w-xs mx-auto p-5 rounded-3xl bg-white border-2 border-catGold shadow-md space-y-3">
-                <div class="flex items-center justify-between border-b border-gray-200 pb-2">
-                    <span class="font-extrabold tracking-wider text-sm text-catEspresso">QRIS</span>
-                    <span class="text-[10px] px-2 py-0.5 rounded bg-catPeach text-catTerracotta font-bold">M-Banking & E-Wallet</span>
+            <!-- Kartu QRIS Nasional -->
+            <div id="qris-gift-card" class="p-5 rounded-2xl bg-white border-2 border-catGold/60 text-center space-y-3 shadow-inner">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-catEspresso text-catGold text-[11px] font-bold">
+                    <i class="fa-solid fa-qrcode"></i> QRIS NASIONAL (Semua E-Wallet & M-Banking)
                 </div>
                 <div>
-                    <p id="display-qris-merchant" class="font-bold text-xs text-catEspresso">CAT WEDDING LEO & BELLA</p>
-                    <p id="display-qris-nmid" class="text-[10px] font-mono text-gray-500">NMID: ID10202612208899</p>
+                    <p id="display-qris-merchant" class="font-bold text-sm text-catEspresso">CAT WEDDING LEO & BELLA</p>
+                    <p id="display-qris-nmid" class="text-[11px] font-mono text-catEspresso/70">NMID: ID10202612208899</p>
                 </div>
-                <div class="flex justify-center py-1">
-                    <canvas id="qris-canvas" class="rounded-xl border border-gray-100"></canvas>
-                    <img id="qris-custom-img" src="" alt="QRIS Kado Pernikahan" class="hidden w-44 h-44 object-contain rounded-xl border border-gray-100">
+                <div class="flex justify-center">
+                    <canvas id="qris-canvas" class="p-2 bg-white rounded-xl border border-gray-200 shadow-sm"></canvas>
+                    <img id="qris-custom-img" src="" alt="QRIS Custom" class="hidden max-w-[180px] rounded-xl border border-gray-200 shadow-sm">
                 </div>
-                <button type="button" onclick="downloadQrisImage()" class="w-full py-2 rounded-xl bg-catEspresso text-catGold font-bold text-xs hover:bg-catTerracotta hover:text-white transition cursor-pointer">
+                <button type="button" onclick="downloadQrisImage()" class="px-5 py-2 rounded-full bg-catTerracotta text-white font-bold text-xs hover:brightness-110 transition cursor-pointer">
                     <i class="fa-solid fa-download mr-1"></i> Unduh Gambar QRIS
                 </button>
             </div>
+
+            <!-- Alamat Kado Fisik -->
+            <div class="p-4 rounded-2xl bg-catPeach/50 border border-catTerracotta/30 text-center space-y-2">
+                <p class="text-xs font-bold text-catEspresso"><i class="fa-solid fa-box-open text-catTerracotta mr-1"></i> Alamat Pengiriman Kado Fisik:</p>
+                <p id="display-gift-address" class="text-xs text-catEspresso/85">Jl. Melati Indah No. 24, Kebayoran Baru, Jakarta Selatan 12160</p>
+                <button type="button" onclick="copyText(document.getElementById('display-gift-address').innerText, 'Alamat Pengiriman')" class="px-4 py-1.5 rounded-full bg-white text-catEspresso font-bold text-[11px] border border-catTerracotta/30 hover:bg-catEspresso hover:text-catGold transition cursor-pointer">
+                    <i class="fa-regular fa-copy mr-1"></i> Salin Alamat
+                </button>
+            </div>
         </section>
 
-        <!-- 9. RSVP & BUKU TAMU (UCAPAN DOA) -->
-        <section id="sec-rsvp" class="reveal-4d card-4d cat-card-ears rounded-3xl p-8 shadow-xl space-y-6">
+        <!-- 9. RSVP, E-TICKET QR & BUKU TAMU -->
+        <section id="sec-rsvp" class="reveal-4d card-4d cat-card-ears rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
             <div class="text-center">
                 <span class="text-catTerracotta text-xl">💌🐾</span>
-                <h2 class="font-serif text-3xl font-bold text-catEspresso">RSVP & Ucapan Doa</h2>
-                <p class="text-xs text-catEspresso/75 mt-1">Konfirmasi kehadiran Anda & dapatkan VIP Boarding Pass QR Check-In</p>
+                <h2 class="font-serif text-3xl font-bold text-catEspresso">Konfirmasi Kehadiran & Doa</h2>
+                <p class="text-xs text-catEspresso/75 mt-1">Isi konfirmasi kehadiran untuk mendapatkan VIP E-Ticket QR Check-in</p>
             </div>
 
             <form id="rsvp-form" class="space-y-3 text-xs">
-                <input type="text" id="input-name" required placeholder="Nama Lengkap Anda" class="w-full px-4 py-3 rounded-2xl border border-catTerracotta/30 bg-white focus:outline-none focus:border-catTerracotta">
-                <div class="grid grid-cols-2 gap-3">
-                    <select id="input-status" class="w-full px-4 py-3 rounded-2xl border border-catTerracotta/30 bg-white">
-                        <option value="Hadir">InsyaAllah Hadir 🐱</option>
-                        <option value="Ragu">Masih Ragu</option>
-                        <option value="Tidak Hadir">Maaf Berhalangan</option>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <input type="text" id="input-name" required placeholder="Nama Lengkap Anda" class="sm:col-span-1 px-3.5 py-2.5 rounded-xl border border-catTerracotta/30 bg-white focus:outline-none focus:border-catTerracotta">
+                    <select id="input-status" class="px-3.5 py-2.5 rounded-xl border border-catTerracotta/30 bg-white">
+                        <option value="Hadir">🐾 InsyaAllah Hadir</option>
+                        <option value="Ragu">🤔 Masih Ragu</option>
+                        <option value="Tidak Hadir">💐 Maaf Tidak Bisa Hadir</option>
                     </select>
-                    <select id="input-pax" class="w-full px-4 py-3 rounded-2xl border border-catTerracotta/30 bg-white">
+                    <select id="input-pax" class="px-3.5 py-2.5 rounded-xl border border-catTerracotta/30 bg-white">
                         <option value="1 Orang">1 Orang</option>
-                        <option value="2 Orang">2 Orang</option>
-                        <option value="Keluarga">Keluarga</option>
+                        <option value="2 Orang">2 Orang (Couple)</option>
+                        <option value="Keluarga">3-4 Orang (Keluarga)</option>
                     </select>
                 </div>
-                <textarea id="input-wish" rows="3" required placeholder="Tuliskan ucapan & doa terbaik untuk Leo, Bella, Mochi & Boba..." class="w-full px-4 py-3 rounded-2xl border border-catTerracotta/30 bg-white focus:outline-none focus:border-catTerracotta"></textarea>
-                <button type="submit" class="w-full py-3.5 rounded-2xl bg-catEspresso text-catGold font-bold text-sm hover:bg-catTerracotta hover:text-white transition shadow-lg cursor-pointer">
-                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Konfirmasi & Ucapan
+                <textarea id="input-wish" rows="3" required placeholder="Tuliskan ucapan & doa terbaik untuk Leo, Bella, Mochi & Boba..." class="w-full px-3.5 py-2.5 rounded-xl border border-catTerracotta/30 bg-white focus:outline-none focus:border-catTerracotta"></textarea>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-catEspresso text-catGold font-bold text-sm hover:bg-catTerracotta hover:text-white transition shadow-lg cursor-pointer">
+                    <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Ucapan & Dapatkan E-Ticket QR
                 </button>
             </form>
 
-            <!-- VIP Hologram 3D Boarding Pass (Muncul setelah RSVP diisi) -->
-            <div id="qr-ticket-box" class="hidden holo-ticket rounded-3xl p-5 text-catCream border-2 border-catGold shadow-xl text-center space-y-3">
-                <p class="text-[10px] uppercase tracking-[0.2em] text-catGold font-bold">VIP Cat Wedding Boarding Pass</p>
-                <p id="qr-guest-label" class="font-serif text-xl font-bold"></p>
-                <div class="bg-white p-2.5 rounded-2xl inline-block shadow">
-                    <canvas id="qr-canvas"></canvas>
-                </div>
-                <div>
-                    <button type="button" onclick="downloadVipTicket()" class="px-5 py-2 rounded-full bg-catGold text-catEspresso font-bold text-xs hover:bg-white transition cursor-pointer">
-                        <i class="fa-solid fa-ticket mr-1"></i> Simpan E-Ticket QR
-                    </button>
+            <!-- VIP Hologram 3D Boarding Pass (Muncul setelah submit RSVP) -->
+            <div id="qr-ticket-box" class="hidden holo-ticket rounded-2xl p-5 text-catCream border-2 border-catGold shadow-xl text-center space-y-3">
+                <div class="relative z-10 space-y-2">
+                    <p class="text-[10px] uppercase tracking-[0.2em] text-catGold font-bold">VIP CAT WEDDING BOARDING PASS</p>
+                    <h4 id="qr-guest-label" class="font-serif text-2xl font-bold text-white">Tamu Spesial</h4>
+                    <div class="flex justify-center">
+                        <canvas id="qr-canvas" class="p-2 bg-white rounded-xl shadow"></canvas>
+                    </div>
+                    <p class="text-[11px] opacity-80">Tunjukkan QR Code ini di meja penerima tamu untuk penukaran suvenir anabul 🎁</p>
                 </div>
             </div>
 
             <!-- Daftar Ucapan Tamu -->
             <div class="pt-4 border-t border-catTerracotta/20 space-y-3">
-                <p class="text-xs font-bold text-catEspresso"><i class="fa-solid fa-comments text-catTerracotta mr-1"></i> Doa & Ucapan Tamu (<span id="wish-count">2</span>)</p>
-                <div id="wishes-list" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                <div class="flex justify-between items-center text-xs font-bold text-catEspresso">
+                    <span>Ucapan & Doa Restu</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-catPeach text-catTerracotta"><span id="wish-count">2</span> Ucapan</span>
+                </div>
+                <div id="wishes-list" class="space-y-2.5 max-h-64 overflow-y-auto pr-1">
                     <div class="p-3.5 rounded-2xl bg-catCream/90 border border-catGold/30 text-xs">
                         <div class="flex justify-between items-center mb-1">
-                            <span class="font-bold text-catEspresso">Nadia & Kucing Milo</span>
+                            <span class="font-bold text-catEspresso">drh. Rina & Kucing Chiko</span>
                             <span class="px-2 py-0.5 rounded-full bg-catTerracotta/20 text-catTerracotta font-semibold text-[10px]">Hadir • 2 Orang</span>
                         </div>
-                        <p class="text-catEspresso/85">Selamat menempuh hidup baru Leo & Bella! Semoga sakinah mawaddah warahmah dan Mochi-Boba makin gemoy 🐾💕</p>
+                        <p class="text-catEspresso/85">Selamat menempuh hidup baru Leo & Bella! Semoga samawa dan Mochi & Boba makin akur ya 🐾💕</p>
                     </div>
                     <div class="p-3.5 rounded-2xl bg-catCream/90 border border-catGold/30 text-xs">
                         <div class="flex justify-between items-center mb-1">
                             <span class="font-bold text-catEspresso">Komunitas Cat Lovers Jakarta</span>
                             <span class="px-2 py-0.5 rounded-full bg-catTerracotta/20 text-catTerracotta font-semibold text-[10px]">Hadir • Keluarga</span>
                         </div>
-                        <p class="text-catEspresso/85">Temanya gemes banget! Sampai ketemu di Garden Party bareng anabul kesayangan 🐱🎉</p>
+                        <p class="text-catEspresso/85">Undangan tergemas tahun ini! Siap meramaikan Garden Party bareng anabul!</p>
                     </div>
                 </div>
             </div>
@@ -768,9 +755,7 @@
                 <p class="text-xs text-catEspresso/75 mt-1">Rangkaian momen istimewa bersama keluarga & para anabul</p>
             </div>
 
-            <div id="rundown-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <!-- Diisi dinamis oleh JS -->
-            </div>
+            <div id="rundown-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs"></div>
 
             <div class="p-4 rounded-2xl bg-catPeach/50 border border-catGold/40 text-center space-y-1.5">
                 <p class="font-serif text-lg font-bold text-catEspresso">Doa Pernikahan</p>
@@ -780,7 +765,7 @@
             </div>
         </section>
 
-        <!-- 10. UCAPAN TERIMA KASIH PENUTUP (LENGKAP & DAPAT DI-SETUP) -->
+        <!-- 10. UCAPAN TERIMA KASIH PENUTUP -->
         <section id="sec-closing" class="reveal-4d card-4d cat-card-ears rounded-3xl p-8 shadow-xl text-center space-y-4 bg-gradient-to-b from-white/90 to-catPeach/60">
             <div class="text-2xl">🐱💕🐱</div>
             <h2 id="display-closing-title" class="font-serif text-3xl font-bold text-catEspresso">Terima Kasih & Salam Hangat</h2>
@@ -830,7 +815,6 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
 
     <!-- ========================================== -->
     <!-- MODAL SETUP STUDIO & BAGIKAN UNDANGAN      -->
-    <!-- (Otomatis hilang jika dibuka Tamu)        -->
     <!-- ========================================== -->
     <div id="setup-modal" class="fixed inset-0 z-[80] hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
         <div class="bg-catCream border-2 border-catGold rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-5 sm:p-6 relative text-catEspresso">
@@ -842,12 +826,12 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                         <p class="text-[11px] text-catEspresso/70">Setup lengkap mempelai, musik MP3, foto/video, love story & share</p>
                     </div>
                 </div>
-                <button id="btn-close-setup" class="w-9 h-9 rounded-full bg-catPeach text-catTerracotta hover:bg-catTerracotta hover:text-white flex items-center justify-center cursor-pointer">
+                <button id="btn-close-setup" type="button" class="w-9 h-9 rounded-full bg-catPeach text-catTerracotta hover:bg-catTerracotta hover:text-white flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <!-- Tab Navigasi Setup (5 Tab Komprehensif) -->
+            <!-- Tab Navigasi Setup -->
             <div class="flex flex-wrap gap-1.5 my-4 bg-catPeach/60 p-1.5 rounded-2xl text-[11px] font-bold">
                 <button type="button" onclick="switchSetupTab('tab-content')" id="btn-tab-content" class="flex-1 min-w-[95px] py-2 px-2 rounded-xl bg-catEspresso text-catGold transition cursor-pointer">1. Mempelai & Acara</button>
                 <button type="button" onclick="switchSetupTab('tab-media')" id="btn-tab-media" class="flex-1 min-w-[95px] py-2 px-2 rounded-xl text-catEspresso transition cursor-pointer">2. Musik & Video</button>
@@ -856,7 +840,7 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                 <button type="button" onclick="switchSetupTab('tab-share')" id="btn-tab-share" class="flex-1 min-w-[95px] py-2 px-2 rounded-xl text-catEspresso transition cursor-pointer">5. Share Tamu</button>
             </div>
 
-            <!-- TAB 1: PENGATURAN MEMPELAI, FOTO PROFIL, IG & ACARA -->
+            <!-- TAB 1: MEMPELAI & RANGKAIAN ACARA -->
             <div id="tab-content" class="space-y-4 text-xs">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -869,7 +853,7 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     </div>
                 </div>
 
-                <!-- Setup Mempelai Pria + Upload Foto + Edit IG -->
+                <!-- Mempelai Pria -->
                 <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2.5">
                     <p class="font-bold text-catTerracotta flex items-center gap-1.5"><i class="fa-solid fa-mars"></i> Profil & Foto Mempelai Pria</p>
                     <div class="flex items-center gap-3">
@@ -890,7 +874,7 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     <input type="text" id="cfg-groom-bio" value="Ayah angkat dari Mochi (Kucing Oren Bar-bar)" placeholder="Bio Singkat / Nama Kucing Pria" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
                 </div>
 
-                <!-- Setup Mempelai Wanita + Upload Foto + Edit IG -->
+                <!-- Mempelai Wanita -->
                 <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2.5">
                     <p class="font-bold text-catTerracotta flex items-center gap-1.5"><i class="fa-solid fa-venus"></i> Profil & Foto Mempelai Wanita</p>
                     <div class="flex items-center gap-3">
@@ -911,18 +895,24 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     <input type="text" id="cfg-bride-bio" value="Ibu angkat dari Boba (Kucing Persia Manja)" placeholder="Bio Singkat / Nama Kucing Wanita" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
                 </div>
 
-                <!-- Lokasi Acara -->
-                <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2">
-                    <p class="font-bold text-catTerracotta">Lokasi Acara & Pengiriman Kado</p>
-                    <input type="text" id="cfg-akad-loc" value="Masjid Agung Al-Azhar, Jakarta Selatan" placeholder="Lokasi Akad" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
-                    <input type="text" id="cfg-resepsi-loc" value="Glass House Taman Menteng, Jakarta" placeholder="Lokasi Resepsi" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
-                    <input type="text" id="cfg-gift-address" value="Jl. Melati Indah No. 24, Kebayoran Baru, Jakarta Selatan 12160" placeholder="Alamat Kado Fisik" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
+                <!-- Setup Rangkaian Acara Dinamis -->
+                <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2.5">
+                    <div class="flex justify-between items-center">
+                        <p class="font-bold text-catTerracotta"><i class="fa-solid fa-calendar-check mr-1"></i> Setup Rangkaian Acara & Google Maps</p>
+                        <button type="button" onclick="addWeddingEventItem()" class="px-3 py-1.5 rounded-xl bg-catEspresso text-catGold font-bold text-[11px] hover:bg-catTerracotta hover:text-white transition cursor-pointer">
+                            <i class="fa-solid fa-plus mr-1"></i> Tambah Acara
+                        </button>
+                    </div>
+                    <div id="setup-events-list" class="space-y-3 max-h-64 overflow-y-auto pr-1"></div>
+                    <div class="pt-2 border-t border-catTerracotta/15">
+                        <label class="font-bold block mb-1">Alamat Pengiriman Kado Fisik:</label>
+                        <input type="text" id="cfg-gift-address" value="Jl. Melati Indah No. 24, Kebayoran Baru, Jakarta Selatan 12160" placeholder="Alamat Kado Fisik" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
+                    </div>
                 </div>
             </div>
 
-            <!-- TAB 2: SETUP MUSIK LATAR (MP3/WAV/OGG) & VIDEOGRAFI (YT/GDRIVE/GALERI) -->
+            <!-- TAB 2: MUSIK LATAR & VIDEOGRAFI -->
             <div id="tab-media" class="hidden space-y-4 text-xs">
-                <!-- Pengaturan Musik Latar -->
                 <div class="p-4 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-3">
                     <p class="font-bold text-catTerracotta text-sm"><i class="fa-solid fa-music mr-1"></i> Setup Musik Latar Undangan</p>
                     <div>
@@ -947,7 +937,6 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     </div>
                 </div>
 
-                <!-- Pengaturan Videografi -->
                 <div class="p-4 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-3">
                     <p class="font-bold text-catTerracotta text-sm"><i class="fa-solid fa-film mr-1"></i> Setup Videografi (YouTube / Google Drive / Galeri)</p>
                     <div>
@@ -958,29 +947,22 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                             <option value="local">Upload Video dari Galeri (MP4 / WebM)</option>
                         </select>
                     </div>
-
-                    <div id="video-url-box" class="space-y-2">
-                        <input type="url" id="cfg-video-url" value="https://www.youtube.com/watch?v=aqz-KE-bpKQ" placeholder="Tempel link YouTube atau Google Drive di sini..." class="w-full px-3 py-2 rounded-xl border border-catTerracotta/30">
+                    <div id="video-url-box">
+                        <input type="url" id="cfg-video-url" value="https://www.youtube.com/watch?v=dQw4w9WgXcQ" placeholder="Tempel URL YouTube atau Google Drive..." class="w-full px-3 py-2 rounded-xl border border-catTerracotta/30">
                     </div>
-
                     <div id="video-local-box" class="hidden">
                         <label class="flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-dashed border-catTerracotta/50 bg-catPeach/30 cursor-pointer hover:bg-catPeach/60 transition font-semibold">
-                            <i class="fa-solid fa-video text-catTerracotta text-base"></i>
-                            <span id="video-file-label">Pilih File Video dari Galeri (MP4 / MOV / WebM)</span>
+                            <i class="fa-solid fa-video text-catTerracotta"></i>
+                            <span id="video-file-label">Pilih Video dari Galeri Perangkat</span>
                             <input type="file" accept="video/*" onchange="handleVideographyUpload(event)" class="hidden">
                         </label>
                     </div>
-
-                    <div>
-                        <label class="font-bold block mb-1">Keterangan / Caption Video:</label>
-                        <input type="text" id="cfg-video-caption" value="Teaser Pre-Wedding & Kisah Singkat Leo, Bella, Mochi & Boba" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/30">
-                    </div>
+                    <input type="text" id="cfg-video-caption" value="Teaser Pre-Wedding & Kisah Singkat Leo, Bella, Mochi & Boba" placeholder="Keterangan Video" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">
                 </div>
             </div>
 
-            <!-- TAB 3: KELOLA GALERI (FOTO/VIDEO) & SETUP LOVE STORY -->
+            <!-- TAB 3: GALERI & LOVE STORY -->
             <div id="tab-gallery" class="hidden space-y-4 text-xs">
-                <!-- Kelola Galeri Foto & Video -->
                 <div class="p-4 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-3">
                     <div class="flex justify-between items-center">
                         <p class="font-bold text-catTerracotta text-sm"><i class="fa-solid fa-photo-film mr-1"></i> Galeri Foto & Video</p>
@@ -993,12 +975,9 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                         <input type="url" id="new-gallery-url" placeholder="Atau tambah lewat URL gambar/video..." class="flex-1 px-3 py-2 rounded-xl border border-catTerracotta/30">
                         <button type="button" onclick="addGalleryItemByUrl()" class="px-3 py-2 rounded-xl bg-catPeach text-catEspresso font-bold hover:bg-catTerracotta hover:text-white cursor-pointer">Tambah</button>
                     </div>
-                    <div id="setup-gallery-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-1">
-                        <!-- Daftar item galeri yang bisa diedit/hapus -->
-                    </div>
+                    <div id="setup-gallery-list" class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-h-44 overflow-y-auto p-1"></div>
                 </div>
 
-                <!-- Setup Love Story Timeline -->
                 <div class="p-4 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-3">
                     <div class="flex justify-between items-center">
                         <p class="font-bold text-catTerracotta text-sm"><i class="fa-solid fa-book-heart mr-1"></i> Setup Kisah Cinta (Love Story)</p>
@@ -1006,13 +985,11 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                             <i class="fa-solid fa-plus mr-1"></i> Tambah Momen
                         </button>
                     </div>
-                    <div id="setup-lovestory-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1">
-                        <!-- Editor dinamis untuk tiap bab Love Story -->
-                    </div>
+                    <div id="setup-lovestory-list" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
                 </div>
             </div>
 
-            <!-- TAB 4: REKENING, QRIS & AKTIFKAN / NONAKTIFKAN SETIAP FITUR -->
+            <!-- TAB 4: FITUR, REKENING, QRIS & UCAPAN PENUTUP -->
             <div id="tab-modules" class="hidden space-y-4 text-xs">
                 <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2">
                     <p class="font-bold text-catTerracotta">Pengaturan Rekening & QRIS Digital</p>
@@ -1056,7 +1033,7 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     </div>
                 </div>
 
-                <!-- Setup Ucapan Terima Kasih Penutup & Doa -->
+                <!-- Ucapan Terima Kasih Penutup -->
                 <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2">
                     <div class="flex justify-between items-center">
                         <p class="font-bold text-catTerracotta"><i class="fa-solid fa-hands-praying mr-1"></i> Setup Ucapan Terima Kasih & Doa</p>
@@ -1072,7 +1049,7 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     <textarea id="cfg-wedding-prayer" rows="2" placeholder="Teks Doa Pernikahan..." class="w-full px-3 py-2 rounded-xl border border-catTerracotta/20">"Barakallahu laka wa baraka 'alaika wa jama'a bainakuma fi khair. Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta menyatukan kalian berdua dalam kebaikan."</textarea>
                 </div>
 
-                <!-- Setup Template Bingkai Photobooth -->
+                <!-- Template Bingkai Photobooth -->
                 <div class="p-3.5 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-2">
                     <p class="font-bold text-catTerracotta"><i class="fa-solid fa-camera-retro mr-1"></i> Setup Template Frame AR Photobooth</p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -1081,6 +1058,7 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                     </div>
                 </div>
 
+                <!-- Toggle Bagian Undangan -->
                 <div class="space-y-2">
                     <p class="font-bold text-catEspresso">Tampilkan / Sembunyikan Bagian Undangan:</p>
                     <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-catTerracotta/20 cursor-pointer">
@@ -1104,29 +1082,39 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                         <input type="checkbox" checked onchange="toggleSectionVisibility('sec-gallery', this.checked)" class="w-4 h-4 accent-catTerracotta">
                     </label>
                     <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-catTerracotta/20 cursor-pointer">
-                        <span class="font-bold"><i class="fa-solid fa-camera-retro text-catTerracotta mr-2"></i>Cat AR Photobooth & Meow Piano</span>
-                        <input type="checkbox" checked onchange="toggleSectionVisibility('sec-interactive-fun', this.checked)" class="w-4 h-4 accent-catTerracotta">
-                    </label>
-                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-catTerracotta/20 cursor-pointer">
-                        <span class="font-bold"><i class="fa-solid fa-gift text-catTerracotta mr-2"></i>Kado & Amplop Digital (QRIS)</span>
+                        <span class="font-bold"><i class="fa-solid fa-gift text-catTerracotta mr-2"></i>Amplop & Kado Digital</span>
                         <input type="checkbox" checked onchange="toggleSectionVisibility('sec-gift', this.checked)" class="w-4 h-4 accent-catTerracotta">
                     </label>
                     <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-catTerracotta/20 cursor-pointer">
                         <span class="font-bold"><i class="fa-solid fa-envelope-open-text text-catTerracotta mr-2"></i>RSVP & Buku Tamu</span>
                         <input type="checkbox" checked onchange="toggleSectionVisibility('sec-rsvp', this.checked)" class="w-4 h-4 accent-catTerracotta">
                     </label>
-                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-catTerracotta/20 cursor-pointer">
-                        <span class="font-bold"><i class="fa-solid fa-clock text-catTerracotta mr-2"></i>Susunan Acara & Doa</span>
-                        <input type="checkbox" checked onchange="toggleSectionVisibility('sec-rundown', this.checked)" class="w-4 h-4 accent-catTerracotta">
-                    </label>
                 </div>
             </div>
 
-            <!-- TAB 5: BAGIKAN UNDANGAN KE TAMU (MODE TAMU OTOMATIS TANPA TOMBOL SETUP) -->
+            <!-- TAB 5: SHARE TAMU & CLOUD SUPABASE -->
             <div id="tab-share" class="hidden space-y-4 text-xs">
+                <div class="p-4 rounded-2xl bg-white/90 border-2 border-catGold/60 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <p class="font-bold text-catEspresso text-sm"><i class="fa-solid fa-cloud-arrow-up text-catTerracotta mr-1"></i> Sinkronisasi Cloud (Supabase)</p>
+                        <span id="supabase-sync-badge" class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px]">Mode Lokal + Link Sync</span>
+                    </div>
+                    <p class="text-[11px] text-catEspresso/75">Masukkan <strong>Project URL</strong> & <strong>Anon Key</strong> Supabase Anda agar setiap perubahan setup otomatis tersimpan di cloud dan langsung sinkron ke semua HP tamu.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="url" id="cfg-sb-url" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/30 bg-catCream font-mono text-[11px]">
+                        <input type="text" id="cfg-sb-key" placeholder="Supabase Anon Public Key" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/30 bg-catCream font-mono text-[11px]">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="text" id="cfg-sb-slug" value="leo-bella" placeholder="Slug Undangan (contoh: leo-bella)" class="flex-1 px-3 py-1.5 rounded-xl border border-catTerracotta/30 bg-white text-[11px]">
+                        <button type="button" onclick="testAndSyncSupabase()" class="px-3.5 py-1.5 rounded-xl bg-catEspresso text-catGold font-bold text-[11px] hover:bg-catTerracotta hover:text-white transition cursor-pointer">
+                            <i class="fa-solid fa-rotate mr-1"></i> Hubungkan & Muat Cloud
+                        </button>
+                    </div>
+                </div>
+
                 <div class="p-4 rounded-2xl bg-white/90 border border-catTerracotta/20 space-y-3">
                     <p class="font-bold text-catTerracotta text-sm"><i class="fa-solid fa-share-nodes mr-1"></i> Buat Tautan Khusus Tamu</p>
-                    <p class="text-[11px] text-catEspresso/75">Tautan yang dibagikan otomatis menyertakan <code>?mode=guest</code> sehingga tamu <strong>tidak akan melihat tombol/panel Setup Studio</strong>.</p>
+                    <p class="text-[11px] text-catEspresso/75">Tautan yang dibagikan otomatis menyertakan <code>?mode=guest</code> (menyembunyikan Setup Studio) serta membawa data pengaturan terbaru.</p>
                     <div>
                         <label class="font-bold block mb-1">Nama Tamu Undangan:</label>
                         <input type="text" id="share-guest-input" oninput="updateSharePreview()" placeholder="Contoh: Bpk. Budi Santoso & Keluarga" class="w-full px-3 py-2 rounded-xl border border-catTerracotta/30 bg-catCream">
@@ -1165,10 +1153,11 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
     <!-- JAVASCRIPT: STATE, SETUP, AR & 3D/4D ENGINE -->
     <!-- ========================================== -->
     <script>
-        // 1. CEK PARAMETER URL (?to=Nama+Tamu & ?mode=guest)
+        // 1. CEK PARAMETER URL
         const urlParams = new URLSearchParams(window.location.search);
         const guestParam = urlParams.get('to');
         const viewMode = urlParams.get('mode');
+        const sharedCfgParam = urlParams.get('cfg');
 
         if (guestParam) {
             document.getElementById('guest-name-display').textContent = guestParam;
@@ -1176,7 +1165,6 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             if (inputNameEl) inputNameEl.value = guestParam;
         }
 
-        // Sembunyikan & hapus Setup Studio jika undangan dibuka oleh Tamu (?mode=guest)
         if (viewMode === 'guest') {
             const setupBtn = document.getElementById('btn-open-setup');
             const setupModal = document.getElementById('setup-modal');
@@ -1184,10 +1172,36 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             if (setupModal) setupModal.remove();
         }
 
-        // 2. STATE DINAMIS: GALERI, LOVE STORY, RUNDOWN, MUSIK, VIDEOGRAFI & QRIS
+        // 2. STATE DINAMIS
+        const STORAGE_KEY_STATE = 'cat_wedding_master_state_v2';
         let uploadedAudioUrl = '';
         let uploadedVideographyUrl = '';
         let uploadedQrisImageUrl = '';
+        let supabaseClient = null;
+        let photoboothSubtitleText = '20 Desember 2026 • Purr-fect Day 🐾';
+
+        let weddingEvents = [
+            {
+                id: 'evt-1',
+                title: 'Akad Nikah',
+                icon: 'fa-ring',
+                borderColor: 'border-t-catTerracotta',
+                date: 'Sabtu, 20 Desember 2026',
+                time: '08.00 – 10.00 WIB',
+                location: 'Masjid Agung Al-Azhar, Jakarta Selatan',
+                mapsUrl: 'https://maps.google.com/?q=Masjid+Agung+Al-Azhar+Jakarta+Selatan'
+            },
+            {
+                id: 'evt-2',
+                title: 'Resepsi & Garden Party',
+                icon: 'fa-champagne-glasses',
+                borderColor: 'border-t-catGold',
+                date: 'Sabtu, 20 Desember 2026',
+                time: '11.00 – 14.00 WIB',
+                location: 'Glass House Taman Menteng, Jakarta',
+                mapsUrl: 'https://maps.google.com/?q=Taman+Menteng+Jakarta'
+            }
+        ];
 
         let galleryItems = [
             { type: 'image', url: 'https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=600&q=80', caption: 'Mochi Si Saksi Cinta' },
@@ -1211,172 +1225,105 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             { time: '13.00 – 14.00 WIB', title: 'Lempar Buket & Best Cat Outfit', desc: 'Pengumuman pemenang kostum anabul tergemas.' }
         ];
 
-        function renderGallerySection() {
-            const container = document.getElementById('gallery-grid-container');
+        // RENDER RANGKAIAN ACARA
+        function renderEventsSection() {
+            const container = document.getElementById('events-grid-container');
             if (!container) return;
-            container.innerHTML = galleryItems.map((item, idx) => {
-                if (item.type === 'video') {
-                    return `
-                        <div class="group relative aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-catGold/40 bg-catEspresso">
-                            <video src="${item.url}" controls muted loop playsinline class="w-full h-full object-cover"></video>
-                            <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-catEspresso/80 text-catGold text-[10px] font-bold">🎬 Video</span>
-                        </div>
-                    `;
-                }
+            container.innerHTML = weddingEvents.map((ev, idx) => {
+                const iconClass = ev.icon || (idx % 2 === 0 ? 'fa-ring' : 'fa-champagne-glasses');
+                const borderClass = idx % 2 === 0 ? 'border-t-catTerracotta' : 'border-t-catGold';
+                const safeMapsUrl = ev.mapsUrl && ev.mapsUrl.trim()
+                    ? ev.mapsUrl.trim()
+                    : `https://maps.google.com/?q=${encodeURIComponent(ev.location || 'Jakarta')}`;
+
                 return `
-                    <div class="group relative aspect-square rounded-2xl overflow-hidden shadow-md border-2 border-catGold/40 bg-catPeach">
-                        <img src="${item.url}" onerror="this.src='https://placehold.co/400x400/F7E3D4/3D2C2E?text=Foto+${idx+1}'" alt="${item.caption || 'Galeri'}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
-                        <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-catEspresso/85 to-transparent p-2.5 opacity-0 group-hover:opacity-100 transition">
-                            <p class="text-[11px] text-catCream font-semibold truncate">${item.caption || 'Momen Bahagia'}</p>
+                    <div class="card-4d rounded-3xl p-6 shadow-lg border-t-4 ${borderClass} flex flex-col justify-between">
+                        <div class="card-4d-inner">
+                            <div class="w-12 h-12 rounded-2xl bg-catPeach text-catTerracotta flex items-center justify-center text-xl mb-4">
+                                <i class="fa-solid ${iconClass}"></i>
+                            </div>
+                            <h3 class="font-serif text-2xl font-bold text-catEspresso mb-2">${ev.title}</h3>
+                            <div class="space-y-2 text-sm text-catEspresso/85 mb-5">
+                                <p><i class="fa-regular fa-calendar text-catTerracotta w-5"></i> ${ev.date}</p>
+                                <p><i class="fa-regular fa-clock text-catTerracotta w-5"></i> ${ev.time}</p>
+                                <p><i class="fa-solid fa-location-dot text-catTerracotta w-5"></i> ${ev.location}</p>
+                            </div>
                         </div>
+                        <a href="${safeMapsUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-2xl bg-catEspresso text-catGold font-bold text-xs flex items-center justify-center gap-2 hover:bg-catTerracotta hover:text-white transition shadow">
+                            <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
+                        </a>
                     </div>
                 `;
             }).join('');
         }
 
-        function renderLoveStorySection() {
-            const container = document.getElementById('lovestory-timeline-container');
-            if (!container) return;
-            container.innerHTML = loveStoryItems.map(item => `
-                <div class="relative pl-6">
-                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-catTerracotta border-2 border-catCream shadow"></span>
-                    <span class="text-[11px] font-bold uppercase tracking-wider text-catTerracotta">${item.date}</span>
-                    <h4 class="font-serif text-xl font-bold text-catEspresso">${item.title}</h4>
-                    <p class="text-xs text-catEspresso/80 mt-1 leading-relaxed">${item.desc}</p>
+        function renderSetupEventsList() {
+            const list = document.getElementById('setup-events-list');
+            if (!list) return;
+            list.innerHTML = weddingEvents.map((ev, idx) => `
+                <div class="p-3 rounded-2xl bg-catCream border border-catTerracotta/25 space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-full bg-catEspresso text-catGold font-bold text-[10px]">Acara #${idx + 1}</span>
+                        <input type="text" value="${ev.title}" oninput="weddingEvents[${idx}].title = this.value" placeholder="Nama Acara" class="flex-1 px-2.5 py-1.5 rounded-xl border border-catTerracotta/20 bg-white font-bold">
+                        ${weddingEvents.length > 1 ? `
+                        <button type="button" onclick="removeWeddingEventItem(${idx})" title="Hapus Acara" class="w-7 h-7 rounded-xl bg-red-100 text-red-600 hover:bg-red-600 hover:text-white flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-trash text-[11px]"></i>
+                        </button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input type="text" value="${ev.date}" oninput="weddingEvents[${idx}].date = this.value" placeholder="Hari & Tanggal" class="w-full px-2.5 py-1.5 rounded-xl border border-catTerracotta/20 bg-white">
+                        <input type="text" value="${ev.time}" oninput="weddingEvents[${idx}].time = this.value" placeholder="Jam Acara" class="w-full px-2.5 py-1.5 rounded-xl border border-catTerracotta/20 bg-white">
+                    </div>
+                    <input type="text" value="${ev.location}" oninput="weddingEvents[${idx}].location = this.value" placeholder="Nama Gedung / Alamat Lokasi" class="w-full px-2.5 py-1.5 rounded-xl border border-catTerracotta/20 bg-white">
+                    <div class="flex items-center gap-1.5">
+                        <i class="fa-solid fa-map-location-dot text-catTerracotta"></i>
+                        <input type="url" value="${ev.mapsUrl || ''}" oninput="weddingEvents[${idx}].mapsUrl = this.value" placeholder="Link URL Google Maps" class="flex-1 px-2.5 py-1.5 rounded-xl border border-catTerracotta/20 bg-white text-[11px]">
+                    </div>
                 </div>
             `).join('');
         }
 
-        function renderRundownSection() {
-            const container = document.getElementById('rundown-list-container');
-            if (!container) return;
-            container.innerHTML = rundownItems.map(item => `
-                <div class="p-3.5 rounded-2xl bg-catCream border border-catGold/40 space-y-1">
-                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-catEspresso text-catGold font-mono text-[10px] font-bold">${item.time}</span>
-                    <h4 class="font-serif text-lg font-bold text-catEspresso">${item.title}</h4>
-                    <p class="text-catEspresso/75 text-[11px]">${item.desc}</p>
-                </div>
-            `).join('');
-        }
-
-        function parseYouTubeEmbed(url) {
-            const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
-            const match = url.match(regExp);
-            return match ? `https://www.youtube.com/embed/${match[1]}?rel=0` : url;
-        }
-
-        function parseGoogleDrivePreview(url) {
-            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
-            return match ? `https://drive.google.com/file/d/${match[1]}/preview` : url;
-        }
-
-        function parseGoogleDriveDirectImage(url) {
-            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
-            return match ? `https://drive.google.com/uc?export=view&id=${match[1]}` : url;
-        }
-
-        function renderVideographySection() {
-            const wrapper = document.getElementById('videography-player-wrapper');
-            if (!wrapper) return;
-            const source = document.getElementById('cfg-video-source')?.value || 'youtube';
-            const url = document.getElementById('cfg-video-url')?.value.trim() || 'https://www.youtube.com/watch?v=aqz-KE-bpKQ';
-
-            if (source === 'local' && uploadedVideographyUrl) {
-                wrapper.innerHTML = `<video src="${uploadedVideographyUrl}" controls playsinline class="w-full h-full object-cover"></video>`;
-            } else if (source === 'gdrive') {
-                const embedUrl = parseGoogleDrivePreview(url);
-                wrapper.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
-            } else {
-                const embedUrl = parseYouTubeEmbed(url);
-                wrapper.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-            }
-        }
-
-        // Handler Upload File di Setup Studio
-        function handleCouplePhotoUpload(event, role) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const blobUrl = URL.createObjectURL(file);
-            if (role === 'groom') {
-                document.getElementById('cfg-groom-photo-url').value = blobUrl;
-                document.getElementById('preview-setup-groom').src = blobUrl;
-            } else {
-                document.getElementById('cfg-bride-photo-url').value = blobUrl;
-                document.getElementById('preview-setup-bride').src = blobUrl;
-            }
-            showToast(`Foto mempelai ${role === 'groom' ? 'pria' : 'wanita'} siap diterapkan!`, "📸");
-        }
-
-        function toggleMusicSourceFields() {
-            const mode = document.getElementById('cfg-music-mode').value;
-            document.getElementById('music-upload-box').classList.toggle('hidden', mode !== 'upload');
-            document.getElementById('music-url-box').classList.toggle('hidden', mode !== 'url');
-        }
-
-        function handleAudioFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            uploadedAudioUrl = URL.createObjectURL(file);
-            document.getElementById('music-file-label').textContent = `Terpilih: ${file.name}`;
-            showToast(`Audio "${file.name}" berhasil dimuat!`, "🎵");
-        }
-
-        function toggleVideoSourceFields() {
-            const src = document.getElementById('cfg-video-source').value;
-            document.getElementById('video-url-box').classList.toggle('hidden', src === 'local');
-            document.getElementById('video-local-box').classList.toggle('hidden', src !== 'local');
-        }
-
-        function handleVideographyUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            uploadedVideographyUrl = URL.createObjectURL(file);
-            document.getElementById('video-file-label').textContent = `Terpilih: ${file.name}`;
-            showToast(`Video "${file.name}" siap diputar!`, "🎬");
-        }
-
-        function toggleQrisSourceFields() {
-            const mode = document.getElementById('cfg-qris-mode').value;
-            document.getElementById('qris-payload-box').classList.toggle('hidden', mode !== 'payload');
-            document.getElementById('qris-gallery-box').classList.toggle('hidden', mode !== 'gallery');
-            document.getElementById('qris-gdrive-box').classList.toggle('hidden', mode !== 'gdrive');
-        }
-
-        function handleQrisPhotoUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            uploadedQrisImageUrl = URL.createObjectURL(file);
-            document.getElementById('qris-file-label').textContent = `Terpilih: ${file.name}`;
-            showToast(`Gambar QRIS "${file.name}" siap digunakan!`, "📲");
-        }
-
-        function handleGalleryUpload(event) {
-            const files = Array.from(event.target.files || []);
-            files.forEach(file => {
-                const isVideo = file.type.startsWith('video/');
-                galleryItems.push({
-                    type: isVideo ? 'video' : 'image',
-                    url: URL.createObjectURL(file),
-                    caption: file.name.replace(/\.[^/.]+$/, '')
-                });
+        function addWeddingEventItem() {
+            weddingEvents.push({
+                id: 'evt-' + Date.now(),
+                title: 'Cat Garden Party & Dinner',
+                icon: 'fa-paw',
+                borderColor: 'border-t-catTerracotta',
+                date: 'Sabtu, 20 Desember 2026',
+                time: '15.00 – 17.30 WIB',
+                location: 'Paw Lounge & Terrace, Jakarta',
+                mapsUrl: 'https://maps.google.com/?q=Jakarta'
             });
-            renderSetupGalleryList();
-            showToast(`${files.length} media ditambahkan ke galeri!`, "🖼️");
+            renderSetupEventsList();
+            showToast("Rangkaian acara baru ditambahkan!", "📅");
         }
 
-        function addGalleryItemByUrl() {
-            const input = document.getElementById('new-gallery-url');
-            const url = input.value.trim();
-            if (!url) return;
-            const isVideo = /\.(mp4|webm|mov)(\?|$)/i.test(url);
-            galleryItems.push({ type: isVideo ? 'video' : 'image', url, caption: 'Momen Spesial' });
-            input.value = '';
-            renderSetupGalleryList();
+        function removeWeddingEventItem(idx) {
+            if (weddingEvents.length <= 1) return;
+            weddingEvents.splice(idx, 1);
+            renderSetupEventsList();
         }
 
-        function removeGalleryItem(index) {
-            galleryItems.splice(index, 1);
-            renderSetupGalleryList();
+        // RENDER GALERI, LOVE STORY, VIDEOGRAFI & RUNDOWN
+        function renderGallerySection() {
+            const container = document.getElementById('gallery-grid-container');
+            if (!container) return;
+            container.innerHTML = galleryItems.map(item => {
+                if (item.type === 'video') {
+                    return `
+                        <div class="group relative aspect-square rounded-2xl overflow-hidden border-2 border-catGold/40 shadow-md bg-catEspresso">
+                            <video src="${item.url}" controls muted class="w-full h-full object-cover"></video>
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/75 to-transparent p-2 text-white text-[11px] font-medium pointer-events-none">${item.caption || 'Video Momen'}</div>
+                        </div>
+                    `;
+                }
+                return `
+                    <div class="group relative aspect-square rounded-2xl overflow-hidden border-2 border-catGold/40 shadow-md">
+                        <img src="${item.url}" onerror="this.src='https://placehold.co/400x400/F7E3D4/3D2C2E?text=Cat+Wedding'" alt="${item.caption || 'Galeri'}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/70 to-transparent p-2 text-white text-[11px] font-medium">${item.caption || 'Momen Spesial'}</div>
+                    </div>
+                `;
+            }).join('');
         }
 
         function renderSetupGalleryList() {
@@ -1385,12 +1332,52 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             list.innerHTML = galleryItems.map((item, idx) => `
                 <div class="relative aspect-square rounded-xl overflow-hidden border border-catTerracotta/30 bg-catPeach">
                     ${item.type === 'video'
-                        ? `<video src="${item.url}" class="w-full h-full object-cover"></video>`
+                        ? `<video src="${item.url}" muted class="w-full h-full object-cover"></video>`
                         : `<img src="${item.url}" class="w-full h-full object-cover">`
                     }
                     <button type="button" onclick="removeGalleryItem(${idx})" class="absolute top-1 right-1 w-6 h-6 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center shadow cursor-pointer">
                         <i class="fa-solid fa-trash"></i>
                     </button>
+                </div>
+            `).join('');
+        }
+
+        function handleGalleryUpload(event) {
+            const files = Array.from(event.target.files || []);
+            files.forEach(file => {
+                const url = URL.createObjectURL(file);
+                const isVideo = file.type.startsWith('video/');
+                galleryItems.push({ type: isVideo ? 'video' : 'image', url, caption: file.name.replace(/\.[^/.]+$/, '') });
+            });
+            renderSetupGalleryList();
+            showToast(`${files.length} media ditambahkan ke galeri!`, "🖼️");
+        }
+
+        function addGalleryItemByUrl() {
+            const input = document.getElementById('new-gallery-url');
+            const url = input?.value.trim();
+            if (!url) return;
+            const isVideo = /\.(mp4|webm|ogg|mov)$/i.test(url);
+            galleryItems.push({ type: isVideo ? 'video' : 'image', url, caption: 'Momen Bahagia' });
+            input.value = '';
+            renderSetupGalleryList();
+            showToast("Media dari URL berhasil ditambahkan!", "✨");
+        }
+
+        function removeGalleryItem(idx) {
+            galleryItems.splice(idx, 1);
+            renderSetupGalleryList();
+        }
+
+        function renderLoveStorySection() {
+            const container = document.getElementById('lovestory-timeline-container');
+            if (!container) return;
+            container.innerHTML = loveStoryItems.map(item => `
+                <div class="relative pl-6">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-catTerracotta border-2 border-white shadow"></span>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-catTerracotta">${item.date}</span>
+                    <h4 class="font-serif text-xl font-bold text-catEspresso mt-0.5">${item.title}</h4>
+                    <p class="text-xs text-catEspresso/80 mt-1 leading-relaxed">${item.desc}</p>
                 </div>
             `).join('');
         }
@@ -1401,112 +1388,287 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             list.innerHTML = loveStoryItems.map((item, idx) => `
                 <div class="p-2.5 rounded-xl bg-catCream border border-catTerracotta/20 space-y-1.5">
                     <div class="flex gap-2">
-                        <input type="text" value="${item.date}" onchange="loveStoryItems[${idx}].date = this.value" placeholder="Waktu / Tanggal" class="w-1/3 px-2 py-1 rounded-lg border border-catTerracotta/20 bg-white">
-                        <input type="text" value="${item.title}" onchange="loveStoryItems[${idx}].title = this.value" placeholder="Judul Momen" class="flex-1 px-2 py-1 rounded-lg border border-catTerracotta/20 bg-white font-bold">
-                        <button type="button" onclick="loveStoryItems.splice(${idx}, 1); renderSetupLoveStoryList();" class="px-2 rounded-lg bg-red-100 text-red-600 hover:bg-red-600 hover:text-white cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
+                        <input type="text" value="${item.date}" oninput="loveStoryItems[${idx}].date = this.value" placeholder="Waktu / Tanggal" class="w-1/3 px-2 py-1 rounded-lg border border-catTerracotta/20 bg-white">
+                        <input type="text" value="${item.title}" oninput="loveStoryItems[${idx}].title = this.value" placeholder="Judul Momen" class="flex-1 px-2 py-1 rounded-lg border border-catTerracotta/20 bg-white font-bold">
+                        <button type="button" onclick="loveStoryItems.splice(${idx}, 1); renderSetupLoveStoryList();" class="w-7 h-7 rounded-lg bg-red-100 text-red-600 flex items-center justify-center cursor-pointer">
+                            <i class="fa-solid fa-trash text-[10px]"></i>
                         </button>
                     </div>
-                    <textarea rows="2" onchange="loveStoryItems[${idx}].desc = this.value" class="w-full px-2 py-1 rounded-lg border border-catTerracotta/20 bg-white">${item.desc}</textarea>
+                    <textarea rows="2" oninput="loveStoryItems[${idx}].desc = this.value" placeholder="Cerita singkat..." class="w-full px-2 py-1 rounded-lg border border-catTerracotta/20 bg-white">${item.desc}</textarea>
                 </div>
             `).join('');
         }
 
         function addLoveStoryMilestone() {
-            loveStoryItems.push({ date: 'Desember 2026', title: 'Menuju Pelaminan', desc: 'Melangkah bersama membangun keluarga kecil penuh cinta dan suara dengkuran kucing.' });
+            loveStoryItems.push({ date: 'Desember 2026', title: 'Menuju Pelaminan', desc: 'Siap memulai babak baru kehidupan bersama.' });
             renderSetupLoveStoryList();
         }
 
+        function renderVideographySection() {
+            const wrapper = document.getElementById('videography-player-wrapper');
+            if (!wrapper) return;
+            const source = document.getElementById('cfg-video-source')?.value || 'youtube';
+            const rawUrl = document.getElementById('cfg-video-url')?.value.trim() || 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+
+            if (source === 'local' && uploadedVideographyUrl) {
+                wrapper.innerHTML = `<video src="${uploadedVideographyUrl}" controls class="w-full h-full object-cover"></video>`;
+                return;
+            }
+
+            if (source === 'gdrive') {
+                const match = rawUrl.match(/\/d\/([a-zA-Z0-9_-]+)/) || rawUrl.match(/id=([a-zA-Z0-9_-]+)/);
+                const embedUrl = match ? `https://drive.google.com/file/d/${match[1]}/preview` : rawUrl;
+                wrapper.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full border-0" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+                return;
+            }
+
+            // YouTube
+            let ytId = 'dQw4w9WgXcQ';
+            const ytMatch = rawUrl.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
+            if (ytMatch) ytId = ytMatch[1];
+            wrapper.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+        }
+
+        function renderRundownSection() {
+            const container = document.getElementById('rundown-list-container');
+            if (!container) return;
+            container.innerHTML = rundownItems.map(item => `
+                <div class="p-3.5 rounded-2xl bg-catCream border border-catGold/40 space-y-1">
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-catEspresso text-catGold font-bold text-[10px]">${item.time}</span>
+                    <h4 class="font-bold text-catEspresso text-sm">${item.title}</h4>
+                    <p class="text-catEspresso/75">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        // QRIS RENDER & DOWNLOAD
+        function renderQrisCanvas(payload) {
+            const canvas = document.getElementById('qris-canvas');
+            if (!canvas || typeof QRious === 'undefined') return;
+            new QRious({
+                element: canvas,
+                size: 165,
+                value: payload || '00020101021126570011ID.CO.BRI.WWW011893600002000000000002150000000000000005204549953033605802ID5923CAT WEDDING LEO & BELLA6007JAKARTA6304A1B2'
+            });
+        }
+
+        function parseGoogleDriveDirectImage(url) {
+            const match = url.match(/\/d\/([a-zA-Z0-9_-]+)/) || url.match(/id=([a-zA-Z0-9_-]+)/);
+            return match ? `https://drive.google.com/uc?export=view&id=${match[1]}` : url;
+        }
+
+        function downloadQrisImage() {
+            const customImg = document.getElementById('qris-custom-img');
+            const canvas = document.getElementById('qris-canvas');
+            const link = document.createElement('a');
+            link.download = 'QRIS-Cat-Wedding.png';
+            if (customImg && !customImg.classList.contains('hidden') && customImg.src) {
+                link.href = customImg.src;
+            } else if (canvas) {
+                link.href = canvas.toDataURL('image/png');
+            }
+            link.click();
+            showToast("Gambar QRIS berhasil diunduh!", "📲");
+        }
+
+        // HANDLER UPLOAD MEDIA DI SETUP STUDIO
+        function handleCouplePhotoUpload(event, role) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const url = URL.createObjectURL(file);
+            if (role === 'groom') {
+                document.getElementById('preview-setup-groom').src = url;
+                document.getElementById('cfg-groom-photo-url').value = url;
+            } else {
+                document.getElementById('preview-setup-bride').src = url;
+                document.getElementById('cfg-bride-photo-url').value = url;
+            }
+            showToast("Foto mempelai siap diterapkan!", "📸");
+        }
+
+        function handleAudioFileUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            uploadedAudioUrl = URL.createObjectURL(file);
+            document.getElementById('music-file-label').textContent = file.name;
+            const customAudio = document.getElementById('custom-bg-audio');
+            customAudio.src = uploadedAudioUrl;
+            showToast(`Audio "${file.name}" dimuat!`, "🎵");
+        }
+
+        function handleVideographyUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            uploadedVideographyUrl = URL.createObjectURL(file);
+            document.getElementById('video-file-label').textContent = file.name;
+            showToast(`Video "${file.name}" siap diputar!`, "🎬");
+        }
+
+        function handleQrisPhotoUpload(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            uploadedQrisImageUrl = URL.createObjectURL(file);
+            document.getElementById('qris-file-label').textContent = file.name;
+            showToast("Gambar QRIS berhasil dipilih!", "📲");
+        }
+
+        function toggleMusicSourceFields() {
+            const mode = document.getElementById('cfg-music-mode')?.value;
+            document.getElementById('music-upload-box')?.classList.toggle('hidden', mode !== 'upload');
+            document.getElementById('music-url-box')?.classList.toggle('hidden', mode !== 'url');
+        }
+
+        function toggleVideoSourceFields() {
+            const src = document.getElementById('cfg-video-source')?.value;
+            document.getElementById('video-local-box')?.classList.toggle('hidden', src !== 'local');
+            document.getElementById('video-url-box')?.classList.toggle('hidden', src === 'local');
+        }
+
+        function toggleQrisSourceFields() {
+            const mode = document.getElementById('cfg-qris-mode')?.value;
+            document.getElementById('qris-payload-box')?.classList.toggle('hidden', mode !== 'payload');
+            document.getElementById('qris-gallery-box')?.classList.toggle('hidden', mode !== 'gallery');
+            document.getElementById('qris-gdrive-box')?.classList.toggle('hidden', mode !== 'gdrive');
+        }
+
+        let closingTemplateIndex = 0;
         const closingTemplates = [
             {
                 title: 'Terima Kasih & Salam Hangat',
                 msg: 'Merupakan suatu kehormatan dan kebahagiaan yang tak terhingga bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.\n\nAtas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh keluarga besar—dan tentu saja Mochi & Boba—mengucapkan terima kasih yang sebesar-besarnya. Sampai jumpa di hari bahagia kami! 🐾✨'
             },
             {
-                title: 'Jazakumullahu Khairan Katsiran',
-                msg: 'Tiada yang dapat kami ungkapkan selain rasa syukur dan terima kasih dari lubuk hati terdalam atas kehadiran serta doa restu Bapak/Ibu/Saudara/i sekalian.\n\nSemoga Allah SWT membalas segala kebaikan Anda dengan keberkahan, kesehatan, dan kebahagiaan yang berlimpah. Wassalamu’alaikum Wr. Wb. 🐱💕'
+                title: 'Hatur Nuhun & Terima Kasih Banyak',
+                msg: 'Tiada yang dapat kami ungkapkan selain rasa syukur dari lubuk hati yang paling dalam atas kehadiran serta doa restu Bapak/Ibu/Saudara/i sekalian.\n\nSemoga kebaikan dan keberkahan senantiasa menyertai langkah kita semua. Salam hangat dari kami berdua beserta keluarga besar! 🐱💕'
             },
             {
                 title: 'Purr-fect Gratitude From Us',
-                msg: 'Kehadiran Anda adalah kado terindah dalam perayaan cinta kami. Terima kasih telah menjadi bagian dari perjalanan cerita kami sejak awal hingga hari bahagia ini tiba.\n\nSampai bertemu di pesta kebun bersama keluarga dan para anabul kesayangan! Warm hugs & purrs 🐾🎉'
+                msg: 'Kehadiran dan senyuman Anda adalah kado terindah dalam perayaan cinta kami. Terima kasih telah menjadi bagian dari cerita bahagia ini bersama Mochi & Boba.\n\nSampai bertemu di pelaminan dan nikmati momen manis bersama kami! 🐾🌸'
             }
         ];
-        let closingTplIdx = 0;
 
         function applyClosingTemplate() {
-            closingTplIdx = (closingTplIdx + 1) % closingTemplates.length;
-            const tpl = closingTemplates[closingTplIdx];
+            closingTemplateIndex = (closingTemplateIndex + 1) % closingTemplates.length;
+            const tpl = closingTemplates[closingTemplateIndex];
             document.getElementById('cfg-closing-title').value = tpl.title;
             document.getElementById('cfg-closing-message').value = tpl.msg;
-            showToast(`Template "${tpl.title}" diterapkan!`, "✨");
+            showToast("Template ucapan penutup diganti!", "✨");
         }
-
-        // FITUR WOW 2: CAT AR PHOTOBOOTH SELFIE FILTER (MULTI-FACE ANTI-LAG & HD FRAME)
-        let arStream = null;
-        let currentArFilter = 'tuxedo';
-        let isCatEarsEnabled = true;
-        let blazeFaceModel = null;
-        let detectedFacesList = [];
-        let arAnimFrameId = null;
-        let isDetectingFaces = false;
-        let lastDetectTimestamp = 0;
-        let capturedArDataUrl = '';
-        let photoboothSubtitleText = '20 Desember 2026 • Purr-fect Day 🐾';
 
         function syncPhotoboothTitle(val) {
-            const cfgInput = document.getElementById('cfg-photobooth-title');
-            if (cfgInput) cfgInput.value = val;
+            const cfgPbTitle = document.getElementById('cfg-photobooth-title');
+            if (cfgPbTitle) cfgPbTitle.value = val;
         }
 
-        function toggleCatEarsFilter() {
-            isCatEarsEnabled = !isCatEarsEnabled;
-            const btn = document.getElementById('btn-toggle-ar-ears');
-            const icon = document.getElementById('icon-toggle-ar-ears');
-            const label = document.getElementById('label-toggle-ar-ears');
-            const stylesRow = document.getElementById('ar-filter-styles-row');
-
-            if (isCatEarsEnabled) {
-                btn.classList.remove('bg-gray-500');
-                btn.classList.add('bg-catTerracotta');
-                icon.className = 'fa-solid fa-eye';
-                label.textContent = 'Filter Telinga: AKTIF (Multi-Wajah)';
-                stylesRow.classList.remove('opacity-40', 'pointer-events-none');
-                playMeowSound();
-            } else {
-                btn.classList.remove('bg-catTerracotta');
-                btn.classList.add('bg-gray-500');
-                icon.className = 'fa-solid fa-eye-slash';
-                label.textContent = 'Filter Telinga: NONAKTIF (Hanya Frame)';
-                stylesRow.classList.add('opacity-40', 'pointer-events-none');
-            }
+        function toggleSectionVisibility(sectionId, isVisible) {
+            const el = document.getElementById(sectionId);
+            if (el) el.style.display = isVisible ? '' : 'none';
         }
 
-        function selectArFilter(filterKey) {
-            currentArFilter = filterKey;
-            document.querySelectorAll('.ar-filter-btn').forEach(btn => {
-                btn.classList.remove('bg-catEspresso', 'text-catGold', 'font-bold', 'border-catGold');
-                btn.classList.add('bg-white', 'text-catEspresso', 'font-semibold', 'border-catTerracotta/30');
-            });
-            const active = document.getElementById(`filter-btn-${filterKey}`);
-            if (active) {
-                active.classList.remove('bg-white', 'text-catEspresso', 'font-semibold', 'border-catTerracotta/30');
-                active.classList.add('bg-catEspresso', 'text-catGold', 'font-bold', 'border-catGold');
-            }
+        // FITUR LUCU: VIRTUAL TREAT & CAT FORTUNE
+        function feedVirtualCat(treatName) {
+            const countEl = document.getElementById('cat-treats-count');
+            if (countEl) countEl.textContent = String((parseInt(countEl.textContent, 10) || 42) + 1);
+            playMeowSound();
+            showToast(`Mochi & Boba melompat senang diberi ${treatName}!`, "😻");
+        }
+
+        const catFortunes = [
+            "🐾 Paw-strology: Minggu ini kamu akan mendapat kabar bahagia tak terduga selembut bulu kucing Persia!",
+            "🐟 Ramalan Ikan Emas: Rezeki dan kebahagiaanmu akan mengalir deras seperti mangkuk snack penuh!",
+            "💖 Purr-fect Love: Aura hangatmu hari ini menarik energi positif dan persahabatan tulus!",
+            "👑 Royal Cat Blessing: Keberuntungan tingkat tinggi menyertai setiap langkahmu bulan ini!"
+        ];
+
+        function drawCatFortune() {
+            const el = document.getElementById('cat-fortune-text');
+            const pick = catFortunes[Math.floor(Math.random() * catFortunes.length)];
+            if (el) el.textContent = pick;
             playMeowSound();
         }
 
-        async function startCatArCamera() {
+        // ====================================================================
+        // AR PHOTOBOOTH ENGINE (MULTI-FACE + FALLBACK + FRAME HD)
+        // ====================================================================
+        let arStream = null;
+        let arAnimFrameId = null;
+        let isCatEarsEnabled = true;
+        let currentArFilter = 'tuxedo';
+        let blazeFaceModel = null;
+        let detectedFacesList = [];
+        let lastDetectTimestamp = 0;
+        let isDetectingNow = false;
+        let capturedArDataUrl = '';
+
+        async function loadBlazeFaceSafe() {
+            if (blazeFaceModel) return blazeFaceModel;
             try {
-                const video = document.getElementById('ar-camera-video');
-                const liveCanvas = document.getElementById('ar-live-canvas');
-                const placeholder = document.getElementById('ar-camera-placeholder');
-                const snapBtn = document.getElementById('btn-snap-ar-photo');
-                const startBtn = document.getElementById('btn-start-ar-cam');
-
-                if (arStream) {
-                    arStream.getTracks().forEach(t => t.stop());
+                if (typeof blazeface !== 'undefined') {
+                    blazeFaceModel = await blazeface.load({ maxFaces: 8 });
                 }
+            } catch (e) {}
+            return blazeFaceModel;
+        }
 
+        async function detectFacesAsync(video, w, h) {
+            if (isDetectingNow || !video || video.readyState < 2) return;
+            isDetectingNow = true;
+            try {
+                const model = await loadBlazeFaceSafe();
+                if (model) {
+                    const predictions = await model.estimateFaces(video, false);
+                    if (predictions && predictions.length > 0) {
+                        const vw = video.videoWidth || w;
+                        const vh = video.videoHeight || h;
+                        const sx = w / vw;
+                        const sy = h / vh;
+
+                        detectedFacesList = predictions.map(pred => {
+                            const [x1, y1] = pred.topLeft;
+                            const [x2, y2] = pred.bottomRight;
+                            const faceW = (x2 - x1) * sx;
+                            const faceH = (y2 - y1) * sy;
+                            // Mirror X karena video selfie di-mirror
+                            const centerX = w - ((x1 + x2) * 0.5 * sx);
+                            const topY = y1 * sy + faceH * 0.08;
+                            const noseY = y1 * sy + faceH * 0.62;
+
+                            let angle = 0;
+                            if (pred.landmarks && pred.landmarks.length >= 2) {
+                                const rightEyeX = w - (pred.landmarks[0][0] * sx);
+                                const rightEyeY = pred.landmarks[0][1] * sy;
+                                const leftEyeX = w - (pred.landmarks[1][0] * sx);
+                                const leftEyeY = pred.landmarks[1][1] * sy;
+                                angle = Math.atan2(leftEyeY - rightEyeY, leftEyeX - rightEyeX);
+                            }
+
+                            return {
+                                topX: centerX,
+                                topY: topY,
+                                noseX: centerX,
+                                noseY: noseY,
+                                scale: Math.max(faceW, faceH) * 1.15,
+                                angle: angle
+                            };
+                        });
+                    }
+                }
+            } catch (e) {
+            } finally {
+                isDetectingNow = false;
+            }
+        }
+
+        async function startCatArCamera() {
+            const video = document.getElementById('ar-camera-video');
+            const canvas = document.getElementById('ar-live-canvas');
+            const placeholder = document.getElementById('ar-camera-placeholder');
+            const snapBtn = document.getElementById('btn-snap-ar-photo');
+            const startBtn = document.getElementById('btn-start-ar-cam');
+
+            if (arStream) return;
+
+            try {
                 arStream = await navigator.mediaDevices.getUserMedia({
                     video: { facingMode: 'user', width: { ideal: 960 }, height: { ideal: 720 } },
                     audio: false
@@ -1514,127 +1676,88 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                 video.srcObject = arStream;
                 await video.play();
 
-                liveCanvas.width = video.videoWidth || 960;
-                liveCanvas.height = video.videoHeight || 720;
-                liveCanvas.classList.remove('hidden');
+                canvas.width = 960;
+                canvas.height = 720;
                 placeholder.classList.add('hidden');
+                canvas.classList.remove('hidden');
                 snapBtn.classList.remove('hidden');
-                startBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Menyiapkan Multi-Face AI...';
+                startBtn.innerHTML = '<i class="fa-solid fa-circle-dot text-green-400 mr-1"></i> Kamera Aktif';
 
-                // Muat BlazeFace (Model deteksi multi-wajah super ringan ~400KB, anti-lag!)
-                if (typeof blazeface !== 'undefined' && !blazeFaceModel) {
-                    try {
-                        if (typeof tf !== 'undefined') {
-                            await tf.ready();
-                        }
-                        blazeFaceModel = await blazeface.load({ maxFaces: 8, scoreThreshold: 0.65 });
-                    } catch (modelErr) {
-                        console.warn('BlazeFace fallback:', modelErr);
-                    }
-                }
-
-                startBtn.innerHTML = '<i class="fa-solid fa-circle-dot text-green-400 mr-1"></i> Multi-Face AR Aktif';
-
+                loadBlazeFaceSafe();
                 if (arAnimFrameId) cancelAnimationFrame(arAnimFrameId);
-                renderArLoop();
-                showToast("Kamera AR Multi-Wajah aktif! Ajak pasangan atau keluarga masuk frame 🐱", "✨");
+                arAnimFrameId = requestAnimationFrame(renderArLoop);
+                showToast("Kamera AR Kucing aktif! Otomatis mendeteksi wajah.", "🐱");
             } catch (err) {
-                showToast("Izin kamera tidak tersedia atau diblokir browser.", "⚠️");
+                showToast("Izin kamera tidak tersedia di browser ini.", "⚠️");
             }
         }
 
-        // Deteksi wajah berjalan secara asinkron & terpisah dari 60fps render loop agar 0% lag/hang
-        async function detectFacesAsync(video, canvasW) {
-            if (!blazeFaceModel || isDetectingFaces || video.readyState < 2) return;
-            isDetectingFaces = true;
-            try {
-                const predictions = await blazeFaceModel.estimateFaces(video, false);
-                if (predictions && predictions.length > 0) {
-                    const nextFaces = predictions.map(pred => {
-                        const [x1, y1] = pred.topLeft;
-                        const [x2, y2] = pred.bottomRight;
-                        const faceW = Math.abs(x2 - x1);
-                        const faceH = Math.abs(y2 - y1);
+        function toggleCatEarsFilter() {
+            isCatEarsEnabled = !isCatEarsEnabled;
+            const btn = document.getElementById('btn-toggle-ar-ears');
+            const icon = document.getElementById('icon-toggle-ar-ears');
+            const label = document.getElementById('label-toggle-ar-ears');
 
-                        const rightEye = pred.landmarks[0];
-                        const leftEye = pred.landmarks[1];
-                        const nose = pred.landmarks[2];
-
-                        const eyeRightMirrored = { x: canvasW - rightEye[0], y: rightEye[1] };
-                        const eyeLeftMirrored = { x: canvasW - leftEye[0], y: leftEye[1] };
-
-                        const midEyeX = (eyeLeftMirrored.x + eyeRightMirrored.x) / 2;
-                        const midEyeY = (eyeLeftMirrored.y + eyeRightMirrored.y) / 2;
-                        const angle = Math.atan2(eyeRightMirrored.y - eyeLeftMirrored.y, eyeRightMirrored.x - eyeLeftMirrored.x);
-
-                        const foreheadOffset = faceH * 0.44;
-                        const topX = midEyeX + Math.sin(angle) * foreheadOffset;
-                        const topY = midEyeY - Math.cos(angle) * foreheadOffset;
-
-                        return {
-                            topX,
-                            topY,
-                            noseX: canvasW - nose[0],
-                            noseY: nose[1],
-                            scale: faceW * 1.15,
-                            angle
-                        };
-                    });
-
-                    if (detectedFacesList.length === nextFaces.length) {
-                        detectedFacesList = nextFaces.map((nf, idx) => {
-                            const prev = detectedFacesList[idx];
-                            const s = 0.45;
-                            return {
-                                topX: prev.topX + (nf.topX - prev.topX) * s,
-                                topY: prev.topY + (nf.topY - prev.topY) * s,
-                                noseX: prev.noseX + (nf.noseX - prev.noseX) * s,
-                                noseY: prev.noseY + (nf.noseY - prev.noseY) * s,
-                                scale: prev.scale + (nf.scale - prev.scale) * s,
-                                angle: prev.angle + (nf.angle - prev.angle) * s
-                            };
-                        });
-                    } else {
-                        detectedFacesList = nextFaces;
-                    }
-                } else {
-                    detectedFacesList = [];
-                }
-            } catch (e) {
-            } finally {
-                isDetectingFaces = false;
+            if (isCatEarsEnabled) {
+                btn.className = "px-3.5 py-1.5 rounded-full bg-catTerracotta text-white font-bold text-[11px] shadow flex items-center gap-1.5 transition cursor-pointer";
+                icon.className = "fa-solid fa-eye";
+                label.textContent = "Filter Telinga: AKTIF (Multi-Wajah)";
+                if (!arStream) startCatArCamera();
+            } else {
+                btn.className = "px-3.5 py-1.5 rounded-full bg-gray-600 text-white font-bold text-[11px] shadow flex items-center gap-1.5 transition cursor-pointer";
+                icon.className = "fa-solid fa-eye-slash";
+                label.textContent = "Filter Telinga: NONAKTIF";
             }
+        }
+
+        function selectArFilter(style) {
+            currentArFilter = style;
+            document.querySelectorAll('.ar-filter-btn').forEach(btn => {
+                btn.className = "ar-filter-btn px-3 py-1.5 rounded-full bg-white text-catEspresso font-semibold border border-catTerracotta/30 hover:bg-catPeach transition cursor-pointer";
+            });
+            const activeBtn = document.getElementById(`filter-btn-${style}`);
+            if (activeBtn) {
+                activeBtn.className = "ar-filter-btn px-3 py-1.5 rounded-full bg-catEspresso text-catGold font-bold border border-catGold transition cursor-pointer";
+            }
+            if (!isCatEarsEnabled) toggleCatEarsFilter();
+            if (!arStream) startCatArCamera();
         }
 
         function renderArLoop(timestamp = 0) {
             const video = document.getElementById('ar-camera-video');
             const canvas = document.getElementById('ar-live-canvas');
-            if (!video || !canvas || video.paused || video.ended) return;
+            if (!video || !canvas) return;
 
             const ctx = canvas.getContext('2d');
-            const w = canvas.width;
-            const h = canvas.height;
+            const w = canvas.width || 960;
+            const h = canvas.height || 720;
 
-            if (isCatEarsEnabled && timestamp - lastDetectTimestamp > 65) {
+            if (isCatEarsEnabled && timestamp - lastDetectTimestamp > 55) {
                 lastDetectTimestamp = timestamp;
-                detectFacesAsync(video, w);
+                detectFacesAsync(video, w, h);
             }
 
             // 1. Gambar video selfie (mirror)
             ctx.save();
             ctx.translate(w, 0);
             ctx.scale(-1, 1);
-            ctx.drawImage(video, 0, 0, w, h);
+            if (video.readyState >= 2) {
+                ctx.drawImage(video, 0, 0, w, h);
+            }
             ctx.restore();
 
-            // 2. Gambar filter telinga kucing HD pada SEMUA wajah yang terdeteksi
-            if (isCatEarsEnabled && detectedFacesList.length > 0) {
-                detectedFacesList.forEach(face => {
+            // 2. Gambar telinga kucing HD (selalu tampil minimal 1 titik wajah jika aktif)
+            if (isCatEarsEnabled) {
+                const facesToDraw = detectedFacesList.length > 0
+                    ? detectedFacesList
+                    : [{ topX: w * 0.5, topY: h * 0.28, noseX: w * 0.5, noseY: h * 0.52, scale: w * 0.35, angle: 0 }];
+
+                facesToDraw.forEach(face => {
                     drawRealisticCatFilter(ctx, face.topX, face.topY, face.noseX, face.noseY, face.scale, face.angle, currentArFilter);
                 });
             }
 
-            // 3. Gambar Bingkai Photobooth HD + Stiker Kucing + Nama Pengantin
+            // 3. Gambar Bingkai Photobooth HD
             const frameStyle = document.getElementById('ar-frame-style')?.value || 'royal';
             drawCatPhotoboothFrame(ctx, w, h, frameStyle);
 
@@ -1642,642 +1765,575 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
         }
 
         function drawRealisticCatFilter(ctx, topX, topY, noseX, noseY, scale, angle, style) {
-            const themes = {
-                tuxedo: { outer: '#1C1415', outerMid: '#3D2C2E', outerTip: '#5C4447', inner: '#FFC2B4', innerDeep: '#D97D54', nose: '#F4978E', whisker: '#FFFFFF', crown: true, flowers: false },
-                calico: { outer: '#FFFDF9', outerMid: '#F5EBE0', outerTip: '#D97D54', inner: '#FAD2CC', innerDeep: '#E5989B', nose: '#F28482', whisker: '#3D2C2E', crown: false, flowers: true },
-                persian: { outer: '#FFFFFF', outerMid: '#F8F1E9', outerTip: '#E6D5C3', inner: '#FFCAD4', innerDeep: '#F4ACB7', nose: '#FF99AC', whisker: '#FFFDF9', crown: true, flowers: true },
-                ginger: { outer: '#E07A3F', outerMid: '#C8642B', outerTip: '#9E4716', inner: '#FCD5CE', innerDeep: '#F28482', nose: '#E56B6F', whisker: '#FFF8F0', crown: false, flowers: false }
-            };
-            const cfg = themes[style] || themes.tuxedo;
-
             ctx.save();
-            ctx.translate(topX, topY - scale * 0.04);
+            ctx.translate(topX, topY);
             ctx.rotate(angle);
 
-            [-1, 1].forEach((side) => {
+            const palettes = {
+                tuxedo: { outer: '#2B2123', inner: '#F4A28C', rim: '#D4AF37', crown: '#D4AF37' },
+                calico: { outer: '#FFF9F2', outerR: '#D97D54', inner: '#F7C6B9', rim: '#D97D54', crown: '#F4A28C' },
+                persian: { outer: '#FFFFFF', inner: '#FADADD', rim: '#E6C27A', crown: '#D4AF37' },
+                ginger: { outer: '#E5834B', inner: '#FAD2B8', rim: '#3D2C2E', crown: '#8A9A86' }
+            };
+            const p = palettes[style] || palettes.tuxedo;
+
+            const earW = scale * 0.38;
+            const earH = scale * 0.44;
+            const earOffsetX = scale * 0.34;
+
+            [-1, 1].forEach(side => {
                 ctx.save();
-                ctx.translate(side * scale * 0.35, 0);
-                ctx.rotate(side * 0.25);
+                ctx.translate(side * earOffsetX, 0);
+                ctx.rotate(side * 0.24);
 
-                const earW = scale * 0.36;
-                const earH = scale * 0.50;
-
-                ctx.shadowColor = 'rgba(0,0,0,0.42)';
-                ctx.shadowBlur = 14;
-                ctx.shadowOffsetY = 5;
-
-                const outerGrad = ctx.createLinearGradient(0, -earH, 0, earH * 0.2);
-                outerGrad.addColorStop(0, cfg.outerTip);
-                outerGrad.addColorStop(0.55, cfg.outerMid);
-                outerGrad.addColorStop(1, cfg.outer);
-
-                ctx.fillStyle = outerGrad;
                 ctx.beginPath();
-                ctx.moveTo(-earW * 0.56, earH * 0.16);
-                ctx.bezierCurveTo(-earW * 0.52, -earH * 0.35, -earW * 0.22, -earH * 0.85, 0, -earH);
-                ctx.bezierCurveTo(earW * 0.22, -earH * 0.85, earW * 0.52, -earH * 0.35, earW * 0.56, earH * 0.16);
+                ctx.moveTo(-earW * 0.55, earH * 0.15);
+                ctx.quadraticCurveTo(-earW * 0.35, -earH * 0.65, 0, -earH);
+                ctx.quadraticCurveTo(earW * 0.35, -earH * 0.65, earW * 0.55, earH * 0.15);
                 ctx.closePath();
-                ctx.fill();
 
-                ctx.shadowBlur = 0;
-                ctx.shadowOffsetY = 0;
-                ctx.strokeStyle = 'rgba(212, 175, 55, 0.55)';
-                ctx.lineWidth = Math.max(1.5, scale * 0.01);
+                ctx.fillStyle = (side === 1 && p.outerR) ? p.outerR : p.outer;
+                ctx.fill();
+                ctx.lineWidth = Math.max(2.5, scale * 0.015);
+                ctx.strokeStyle = p.rim;
                 ctx.stroke();
 
-                const innerGrad = ctx.createLinearGradient(0, -earH * 0.80, 0, earH * 0.08);
-                innerGrad.addColorStop(0, cfg.innerDeep);
-                innerGrad.addColorStop(1, cfg.inner);
-
-                ctx.fillStyle = innerGrad;
                 ctx.beginPath();
-                ctx.moveTo(-earW * 0.33, earH * 0.07);
-                ctx.bezierCurveTo(-earW * 0.28, -earH * 0.3, -earW * 0.12, -earH * 0.65, 0, -earH * 0.80);
-                ctx.bezierCurveTo(earW * 0.12, -earH * 0.65, earW * 0.28, -earH * 0.3, earW * 0.33, earH * 0.07);
+                ctx.moveTo(-earW * 0.32, earH * 0.05);
+                ctx.quadraticCurveTo(-earW * 0.18, -earH * 0.45, 0, -earH * 0.72);
+                ctx.quadraticCurveTo(earW * 0.18, -earH * 0.45, earW * 0.32, earH * 0.05);
                 ctx.closePath();
+                ctx.fillStyle = p.inner;
                 ctx.fill();
-
-                ctx.strokeStyle = cfg.outerMid;
-                ctx.lineWidth = Math.max(1.6, scale * 0.013);
-                ctx.lineCap = 'round';
-                for (let f = -3; f <= 3; f++) {
-                    ctx.beginPath();
-                    ctx.moveTo(f * earW * 0.075, earH * 0.09);
-                    ctx.quadraticCurveTo(
-                        f * earW * 0.09,
-                        -earH * 0.04,
-                        f * earW * 0.11 - side * 3,
-                        -earH * 0.16
-                    );
-                    ctx.stroke();
-                }
                 ctx.restore();
             });
 
-            if (cfg.crown) {
-                const cw = scale * 0.28;
-                const ch = scale * 0.19;
-                const crownGrad = ctx.createLinearGradient(0, -ch, 0, 0);
-                crownGrad.addColorStop(0, '#FFF8D6');
-                crownGrad.addColorStop(0.5, '#D4AF37');
-                crownGrad.addColorStop(1, '#8C6D11');
-                ctx.fillStyle = crownGrad;
-                ctx.beginPath();
-                ctx.moveTo(-cw * 0.5, 0);
-                ctx.lineTo(-cw * 0.62, -ch * 0.85);
-                ctx.lineTo(-cw * 0.22, -ch * 0.42);
-                ctx.lineTo(0, -ch * 1.05);
-                ctx.lineTo(cw * 0.22, -ch * 0.42);
-                ctx.lineTo(cw * 0.62, -ch * 0.85);
-                ctx.lineTo(cw * 0.5, 0);
-                ctx.closePath();
-                ctx.fill();
-            }
-
-            if (cfg.flowers) {
-                const flowerColors = ['#F28482', '#FFFDF9', '#84A59D'];
-                [-0.22, 0, 0.22].forEach((offset, idx) => {
-                    const fx = offset * scale;
-                    const fy = -scale * 0.03;
-                    const fr = scale * 0.058;
-                    ctx.fillStyle = flowerColors[idx];
-                    for (let p = 0; p < 5; p++) {
-                        const a = (p * Math.PI * 2) / 5;
-                        ctx.beginPath();
-                        ctx.arc(fx + Math.cos(a) * fr * 0.8, fy + Math.sin(a) * fr * 0.8, fr * 0.65, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-                    ctx.fillStyle = '#FFD166';
-                    ctx.beginPath();
-                    ctx.arc(fx, fy, fr * 0.45, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-            }
+            // Mahkota mini
+            ctx.fillStyle = p.crown;
+            ctx.beginPath();
+            ctx.moveTo(-scale * 0.13, -earH * 0.08);
+            ctx.lineTo(-scale * 0.09, -earH * 0.35);
+            ctx.lineTo(0, -earH * 0.2);
+            ctx.lineTo(scale * 0.09, -earH * 0.35);
+            ctx.lineTo(scale * 0.13, -earH * 0.08);
+            ctx.closePath();
+            ctx.fill();
             ctx.restore();
 
+            // Hidung & Kumis
             ctx.save();
             ctx.translate(noseX, noseY);
             ctx.rotate(angle);
-
-            const nw = scale * 0.13;
-            const nh = scale * 0.09;
-            const noseGrad = ctx.createRadialGradient(-nw * 0.2, -nh * 0.25, 1, 0, 0, nw);
-            noseGrad.addColorStop(0, '#FFFFFF');
-            noseGrad.addColorStop(0.25, '#FFD6DC');
-            noseGrad.addColorStop(0.6, cfg.nose);
-            noseGrad.addColorStop(1, '#9E424B');
-
-            ctx.fillStyle = noseGrad;
+            const nw = scale * 0.09;
+            ctx.fillStyle = '#F4A28C';
             ctx.beginPath();
-            ctx.moveTo(-nw * 0.5, -nh * 0.3);
-            ctx.quadraticCurveTo(0, -nh * 0.55, nw * 0.5, -nh * 0.3);
-            ctx.quadraticCurveTo(nw * 0.45, nh * 0.4, 0, nh * 0.65);
-            ctx.quadraticCurveTo(-nw * 0.45, nh * 0.4, -nw * 0.5, -nh * 0.3);
+            ctx.moveTo(-nw, -nw * 0.4);
+            ctx.lineTo(nw, -nw * 0.4);
+            ctx.lineTo(0, nw * 0.65);
+            ctx.closePath();
             ctx.fill();
 
-            ctx.strokeStyle = cfg.whisker;
-            ctx.globalAlpha = 0.85;
-            ctx.lineWidth = Math.max(1.5, scale * 0.009);
-            ctx.lineCap = 'round';
-
-            [-1, 1].forEach((side) => {
-                for (let row = -1; row <= 1; row++) {
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+            ctx.lineWidth = Math.max(1.8, scale * 0.009);
+            [-1, 1].forEach(side => {
+                [-1, 0, 1].forEach(row => {
                     ctx.beginPath();
-                    ctx.moveTo(side * scale * 0.14, row * scale * 0.035);
-                    ctx.quadraticCurveTo(
-                        side * scale * 0.34,
-                        row * scale * 0.055 - scale * 0.02,
-                        side * scale * 0.52,
-                        row * scale * 0.09
-                    );
+                    ctx.moveTo(side * scale * 0.16, row * scale * 0.045);
+                    ctx.quadraticCurveTo(side * scale * 0.34, row * scale * 0.06, side * scale * 0.48, row * scale * 0.09);
                     ctx.stroke();
-                }
+                });
             });
-            ctx.restore();
-        }
-
-        function drawCuteCatSticker(ctx, x, y, size, variant = 'groom') {
-            ctx.save();
-            ctx.translate(x, y);
-
-            ctx.shadowColor = 'rgba(0,0,0,0.3)';
-            ctx.shadowBlur = 8;
-            ctx.fillStyle = '#FFFDF9';
-            ctx.beginPath();
-            ctx.arc(0, 0, size * 0.62, 0, Math.PI * 2);
-            ctx.fill();
-            ctx.shadowBlur = 0;
-
-            ctx.strokeStyle = '#D4AF37';
-            ctx.lineWidth = 2.5;
-            ctx.stroke();
-
-            const furColor = variant === 'groom' ? '#3D2C2E' : '#F7E3D4';
-            const earInner = '#F4A28C';
-
-            [-1, 1].forEach(s => {
-                ctx.fillStyle = furColor;
-                ctx.beginPath();
-                ctx.moveTo(s * size * 0.1, -size * 0.2);
-                ctx.lineTo(s * size * 0.38, -size * 0.48);
-                ctx.lineTo(s * size * 0.42, -size * 0.1);
-                ctx.closePath();
-                ctx.fill();
-
-                ctx.fillStyle = earInner;
-                ctx.beginPath();
-                ctx.moveTo(s * size * 0.16, -size * 0.22);
-                ctx.lineTo(s * size * 0.34, -size * 0.40);
-                ctx.lineTo(s * size * 0.36, -size * 0.14);
-                ctx.closePath();
-                ctx.fill();
-            });
-
-            ctx.fillStyle = furColor;
-            ctx.beginPath();
-            ctx.arc(0, 2, size * 0.36, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = variant === 'groom' ? '#FFD166' : '#3D2C2E';
-            ctx.beginPath();
-            ctx.arc(-size * 0.13, 0, size * 0.055, 0, Math.PI * 2);
-            ctx.arc(size * 0.13, 0, size * 0.055, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = '#F4978E';
-            ctx.beginPath();
-            ctx.arc(0, size * 0.09, size * 0.04, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = variant === 'groom' ? '#D97D54' : '#FF8FA3';
-            ctx.beginPath();
-            ctx.moveTo(0, size * 0.34);
-            ctx.lineTo(-size * 0.14, size * 0.26);
-            ctx.lineTo(-size * 0.14, size * 0.42);
-            ctx.closePath();
-            ctx.fill();
-            ctx.beginPath();
-            ctx.moveTo(0, size * 0.34);
-            ctx.lineTo(size * 0.14, size * 0.26);
-            ctx.lineTo(size * 0.14, size * 0.42);
-            ctx.closePath();
-            ctx.fill();
-
             ctx.restore();
         }
 
         function drawCatPhotoboothFrame(ctx, w, h, frameStyle) {
             if (frameStyle === 'none') return;
-
-            const customTitle = document.getElementById('ar-frame-custom-title')?.value || 'The Wedding of Leo & Bella';
-            const subtitle = photoboothSubtitleText || 'Purr-fect Wedding Moment 🐾';
+            const titleText = document.getElementById('ar-frame-custom-title')?.value || 'The Wedding of Leo & Bella';
+            const pad = 16;
 
             ctx.save();
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = frameStyle === 'floral' ? '#F4A28C' : '#D4AF37';
+            ctx.strokeRect(pad, pad, w - pad * 2, h - pad * 2);
 
-            if (frameStyle === 'royal') {
-                ctx.strokeStyle = '#D4AF37';
-                ctx.lineWidth = Math.max(12, w * 0.018);
-                ctx.strokeRect(0, 0, w, h);
+            const bannerH = 62;
+            ctx.fillStyle = frameStyle === 'polaroid' ? 'rgba(253, 248, 242, 0.94)' : 'rgba(61, 44, 46, 0.88)';
+            ctx.fillRect(pad, h - pad - bannerH, w - pad * 2, bannerH);
 
-                ctx.strokeStyle = 'rgba(255, 253, 249, 0.7)';
-                ctx.lineWidth = 2;
-                ctx.strokeRect(w * 0.022, w * 0.022, w - w * 0.044, h - w * 0.044);
+            ctx.textAlign = 'center';
+            ctx.fillStyle = frameStyle === 'polaroid' ? '#3D2C2E' : '#D4AF37';
+            ctx.font = 'bold 22px "Cormorant Garamond", serif';
+            ctx.fillText(`🐾 ${titleText} 🐾`, w / 2, h - pad - 32);
 
-                const bannerH = Math.max(68, h * 0.14);
-                const grad = ctx.createLinearGradient(0, h - bannerH, 0, h);
-                grad.addColorStop(0, 'rgba(61, 44, 46, 0.88)');
-                grad.addColorStop(1, 'rgba(35, 24, 25, 0.98)');
-                ctx.fillStyle = grad;
-                ctx.fillRect(0, h - bannerH, w, bannerH);
-
-                ctx.strokeStyle = '#D4AF37';
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.moveTo(0, h - bannerH);
-                ctx.lineTo(w, h - bannerH);
-                ctx.stroke();
-
-                const stickerSize = Math.min(46, bannerH * 0.65);
-                drawCuteCatSticker(ctx, w * 0.11, h - bannerH * 0.5, stickerSize, 'groom');
-                drawCuteCatSticker(ctx, w * 0.89, h - bannerH * 0.5, stickerSize, 'bride');
-
-                ctx.fillStyle = '#FFF8E7';
-                ctx.font = `bold ${Math.max(18, Math.round(w * 0.028))}px "Cormorant Garamond", Georgia, serif`;
-                ctx.textAlign = 'center';
-                ctx.fillText(customTitle, w / 2, h - bannerH * 0.52);
-
-                ctx.fillStyle = '#D4AF37';
-                ctx.font = `600 ${Math.max(11, Math.round(w * 0.016))}px "Plus Jakarta Sans", sans-serif`;
-                ctx.fillText(subtitle, w / 2, h - bannerH * 0.20);
-
-            } else if (frameStyle === 'floral') {
-                ctx.strokeStyle = '#F7E3D4';
-                ctx.lineWidth = Math.max(16, w * 0.022);
-                ctx.strokeRect(0, 0, w, h);
-
-                const bannerH = Math.max(64, h * 0.13);
-                ctx.fillStyle = 'rgba(253, 248, 242, 0.94)';
-                ctx.fillRect(0, h - bannerH, w, bannerH);
-
-                const stickerSize = Math.min(42, bannerH * 0.62);
-                drawCuteCatSticker(ctx, w * 0.11, h - bannerH * 0.5, stickerSize, 'bride');
-                drawCuteCatSticker(ctx, w * 0.89, h - bannerH * 0.5, stickerSize, 'groom');
-
-                ctx.fillStyle = '#D97D54';
-                ctx.font = `bold ${Math.max(18, Math.round(w * 0.028))}px "Cormorant Garamond", Georgia, serif`;
-                ctx.textAlign = 'center';
-                ctx.fillText(`🌸 ${customTitle} 🌸`, w / 2, h - bannerH * 0.50);
-
-                ctx.fillStyle = '#3D2C2E';
-                ctx.font = `600 ${Math.max(11, Math.round(w * 0.015))}px "Plus Jakarta Sans", sans-serif`;
-                ctx.fillText(subtitle, w / 2, h - bannerH * 0.18);
-
-            } else if (frameStyle === 'polaroid') {
-                const sideB = w * 0.035;
-                const bottomB = Math.max(82, h * 0.17);
-                ctx.fillStyle = '#FFFDF9';
-                ctx.fillRect(0, 0, w, sideB);
-                ctx.fillRect(0, 0, sideB, h);
-                ctx.fillRect(w - sideB, 0, sideB, h);
-                ctx.fillRect(0, h - bottomB, w, bottomB);
-
-                const stickerSize = Math.min(46, bottomB * 0.55);
-                drawCuteCatSticker(ctx, w * 0.12, h - bottomB * 0.5, stickerSize, 'groom');
-                drawCuteCatSticker(ctx, w * 0.88, h - bottomB * 0.5, stickerSize, 'bride');
-
-                ctx.fillStyle = '#3D2C2E';
-                ctx.font = `bold ${Math.max(20, Math.round(w * 0.03))}px "Cormorant Garamond", Georgia, serif`;
-                ctx.textAlign = 'center';
-                ctx.fillText(customTitle, w / 2, h - bottomB * 0.52);
-
-                ctx.fillStyle = '#D97D54';
-                ctx.font = `600 ${Math.max(11, Math.round(w * 0.016))}px "Plus Jakarta Sans", sans-serif`;
-                ctx.fillText(subtitle, w / 2, h - bottomB * 0.22);
-            }
-
+            ctx.fillStyle = frameStyle === 'polaroid' ? '#D97D54' : '#FDF8F2';
+            ctx.font = '600 12px "Plus Jakarta Sans", sans-serif';
+            ctx.fillText(photoboothSubtitleText, w / 2, h - pad - 12);
             ctx.restore();
         }
 
         function snapCatArPhoto() {
-            const liveCanvas = document.getElementById('ar-live-canvas');
-            if (!liveCanvas || liveCanvas.classList.contains('hidden')) return;
-
-            capturedArDataUrl = liveCanvas.toDataURL('image/png');
+            const canvas = document.getElementById('ar-live-canvas');
+            if (!canvas) return;
+            capturedArDataUrl = canvas.toDataURL('image/png');
             const previewImg = document.getElementById('ar-captured-preview');
             const resultBox = document.getElementById('ar-result-box');
-
-            previewImg.src = capturedArDataUrl;
-            resultBox.classList.remove('hidden');
+            if (previewImg && resultBox) {
+                previewImg.src = capturedArDataUrl;
+                resultBox.classList.remove('hidden');
+            }
             playMeowSound();
-            showToast("Selfie AR Kucing berhasil dijepret! Siap diunduh atau dibagikan 😻", "📸");
+            showToast("Cekrek! Foto selfie Cat Wedding siap diunduh atau dibagikan!", "📸");
         }
 
         function downloadCapturedArPhoto() {
             if (!capturedArDataUrl) return;
             const link = document.createElement('a');
-            link.download = 'Cat-Wedding-AR-Selfie.png';
+            link.download = 'Cat-Wedding-Selfie.png';
             link.href = capturedArDataUrl;
             link.click();
-            showToast("Foto AR Selfie tersimpan ke galeri!", "💾");
+            showToast("Foto berhasil disimpan ke galeri!", "💾");
         }
 
         async function shareCapturedArPhoto(platform) {
             if (!capturedArDataUrl) return;
-            const couple = document.getElementById('cfg-couple-title')?.value || 'Leo & Bella';
-            const caption = `Meow! Aku baru saja mencoba AR Filter Kucing di undangan pernikahan ${couple}! 🐱💕🐾`;
-
             try {
                 const res = await fetch(capturedArDataUrl);
                 const blob = await res.blob();
-                const file = new File([blob], 'cat-wedding-selfie.png', { type: 'image/png' });
-
+                const file = new File([blob], 'Cat-Wedding-Selfie.png', { type: 'image/png' });
                 if (navigator.canShare && navigator.canShare({ files: [file] })) {
                     await navigator.share({
                         files: [file],
-                        title: `Cat Wedding AR - ${couple}`,
-                        text: caption
+                        title: 'Cat Wedding AR Selfie',
+                        text: 'Selfie gemas dengan filter kucing di pernikahan Leo & Bella! 🐾'
                     });
                     return;
                 }
-            } catch (err) {}
+            } catch (e) {}
 
             downloadCapturedArPhoto();
             if (platform === 'wa') {
-                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(caption + '\n' + window.location.href)}`, '_blank');
+                window.open(`https://wa.me/?text=${encodeURIComponent('Lihat selfie Cat Wedding AR-ku di pernikahan Leo & Bella! 🐾')}`, '_blank');
             } else if (platform === 'ig') {
-                copyText(caption, 'Caption IG Story (Foto sudah terunduh, silakan unggah ke IG Story!)');
-                setTimeout(() => window.open('https://www.instagram.com/', '_blank'), 900);
+                showToast("Foto sudah terunduh! Silakan unggah langsung ke Instagram Story Anda 📸", "✨");
             }
         }
 
-        // Render awal komponen dinamis saat halaman dimuat
-        renderGallerySection();
-        renderLoveStorySection();
-        renderVideographySection();
-        renderRundownSection();
-
-        // 3. LOGIKA SETUP STUDIO & SHARE UNDANGAN
-        const setupModalEl = document.getElementById('setup-modal');
-        const btnOpenSetup = document.getElementById('btn-open-setup');
-        const btnCloseSetup = document.getElementById('btn-close-setup');
-
-        if (btnOpenSetup && setupModalEl) {
-            btnOpenSetup.addEventListener('click', () => {
-                setupModalEl.classList.remove('hidden');
-                renderSetupGalleryList();
-                renderSetupLoveStoryList();
-                updateSharePreview();
-            });
-            btnCloseSetup.addEventListener('click', () => {
-                setupModalEl.classList.add('hidden');
-            });
-        }
-
-        function switchSetupTab(tabId) {
-            ['tab-content', 'tab-media', 'tab-gallery', 'tab-modules', 'tab-share'].forEach(id => {
-                document.getElementById(id).classList.add('hidden');
-            });
-            ['btn-tab-content', 'btn-tab-media', 'btn-tab-gallery', 'btn-tab-modules', 'btn-tab-share'].forEach(btnId => {
-                const btn = document.getElementById(btnId);
-                btn.classList.remove('bg-catEspresso', 'text-catGold');
-                btn.classList.add('text-catEspresso');
-            });
-            document.getElementById(tabId).classList.remove('hidden');
-            const activeBtn = document.getElementById('btn-' + tabId);
-            activeBtn.classList.add('bg-catEspresso', 'text-catGold');
-            activeBtn.classList.remove('text-catEspresso');
-        }
-
-        function toggleSectionVisibility(sectionId, isVisible) {
-            const sec = document.getElementById(sectionId);
-            if (sec) sec.style.display = isVisible ? '' : 'none';
-            showToast(`Bagian undangan ${isVisible ? 'diaktifkan' : 'disembunyikan'} 🐾`);
-        }
-
-        const btnApplySetup = document.getElementById('btn-apply-setup');
-        if (btnApplySetup) {
-            btnApplySetup.addEventListener('click', () => {
-                const coupleTitle = document.getElementById('cfg-couple-title').value;
-                document.getElementById('cover-couple-title').textContent = coupleTitle;
-                document.querySelector('footer p.font-serif').textContent = coupleTitle;
-
-                // Update Profil, Foto & Instagram Mempelai
-                document.getElementById('display-groom-photo').src = document.getElementById('cfg-groom-photo-url').value;
-                document.getElementById('display-groom-name').textContent = document.getElementById('cfg-groom-name').value;
-                document.getElementById('display-groom-parents').textContent = document.getElementById('cfg-groom-parents').value;
-                document.getElementById('display-groom-bio').textContent = document.getElementById('cfg-groom-bio').value;
-                const groomIg = document.getElementById('cfg-groom-ig').value.trim();
-                const groomHandle = groomIg.startsWith('@') ? groomIg : `@${groomIg}`;
-                document.getElementById('display-groom-ig-text').textContent = groomHandle;
-                document.getElementById('display-groom-ig-link').href = `https://instagram.com/${groomHandle.replace('@', '')}`;
-
-                document.getElementById('display-bride-photo').src = document.getElementById('cfg-bride-photo-url').value;
-                document.getElementById('display-bride-name').textContent = document.getElementById('cfg-bride-name').value;
-                document.getElementById('display-bride-parents').textContent = document.getElementById('cfg-bride-parents').value;
-                document.getElementById('display-bride-bio').textContent = document.getElementById('cfg-bride-bio').value;
-                const brideIg = document.getElementById('cfg-bride-ig').value.trim();
-                const brideHandle = brideIg.startsWith('@') ? brideIg : `@${brideIg}`;
-                document.getElementById('display-bride-ig-text').textContent = brideHandle;
-                document.getElementById('display-bride-ig-link').href = `https://instagram.com/${brideHandle.replace('@', '')}`;
-
-                // Update Lokasi & Rekening
-                document.getElementById('display-akad-loc').textContent = document.getElementById('cfg-akad-loc').value;
-                document.getElementById('display-resepsi-loc').textContent = document.getElementById('cfg-resepsi-loc').value;
-                document.getElementById('display-bank1-name').textContent = document.getElementById('cfg-bank1-name').value;
-                document.getElementById('display-bank1-num').textContent = document.getElementById('cfg-bank1-num').value;
-                document.getElementById('display-gift-address').textContent = document.getElementById('cfg-gift-address').value;
-
-                // Update Love Story, Videografi & Galeri
-                renderLoveStorySection();
-                document.getElementById('display-video-caption').textContent = document.getElementById('cfg-video-caption').value;
-                renderVideographySection();
-                renderGallerySection();
-
-                // Update Pengaturan Musik (MP3 / URL / Synth)
-                const musicMode = document.getElementById('cfg-music-mode').value;
-                const customAudio = document.getElementById('custom-bg-audio');
-                if (musicMode === 'upload' && uploadedAudioUrl) {
-                    customAudio.src = uploadedAudioUrl;
-                    if (isPlayingMusic) { Tone.Transport.pause(); customAudio.play(); }
-                } else if (musicMode === 'url') {
-                    const urlVal = document.getElementById('cfg-music-url').value.trim();
-                    if (urlVal) {
-                        customAudio.src = urlVal;
-                        if (isPlayingMusic) { Tone.Transport.pause(); customAudio.play(); }
-                    }
-                } else {
-                    customAudio.pause();
-                    if (isPlayingMusic) startRomanticMusicBox();
-                }
-
-                // Update Pengaturan QRIS
-                const qrisEnabled = document.getElementById('cfg-qris-enabled').checked;
-                const qrisCard = document.getElementById('qris-gift-card');
-                if (qrisCard) qrisCard.style.display = qrisEnabled ? '' : 'none';
-
-                const merchantName = document.getElementById('cfg-qris-merchant').value;
-                const nmidVal = document.getElementById('cfg-qris-nmid').value;
-                const qrisMode = document.getElementById('cfg-qris-mode').value;
-                const payloadVal = document.getElementById('cfg-qris-payload').value;
-                const gdriveImgUrl = document.getElementById('cfg-qris-image-url').value.trim();
-
-                document.getElementById('display-qris-merchant').textContent = merchantName;
-                document.getElementById('display-qris-nmid').textContent = nmidVal.startsWith('NMID:') ? nmidVal : `NMID: ${nmidVal}`;
-
-                const qrisCanvas = document.getElementById('qris-canvas');
-                const qrisCustomImg = document.getElementById('qris-custom-img');
-
-                if (qrisMode === 'gallery' && uploadedQrisImageUrl) {
-                    qrisCanvas.classList.add('hidden');
-                    qrisCustomImg.src = uploadedQrisImageUrl;
-                    qrisCustomImg.classList.remove('hidden');
-                } else if (qrisMode === 'gdrive' && gdriveImgUrl) {
-                    qrisCanvas.classList.add('hidden');
-                    qrisCustomImg.src = parseGoogleDriveDirectImage(gdriveImgUrl);
-                    qrisCustomImg.classList.remove('hidden');
-                } else {
-                    qrisCustomImg.classList.add('hidden');
-                    qrisCanvas.classList.remove('hidden');
-                    renderQrisCanvas(payloadVal);
-                }
-
-                // Update Ucapan Terima Kasih Penutup & Doa Pernikahan
-                document.getElementById('display-closing-title').textContent = document.getElementById('cfg-closing-title').value;
-                document.getElementById('display-closing-message').textContent = document.getElementById('cfg-closing-message').value;
-                document.getElementById('display-closing-families').textContent = document.getElementById('cfg-closing-families').value;
-                document.getElementById('display-wedding-prayer').textContent = document.getElementById('cfg-wedding-prayer').value;
-
-                // Update Template Frame AR Photobooth
-                const pbTitle = document.getElementById('cfg-photobooth-title')?.value;
-                const pbSub = document.getElementById('cfg-photobooth-subtitle')?.value;
-                if (pbTitle) {
-                    const arTitleInput = document.getElementById('ar-frame-custom-title');
-                    if (arTitleInput) arTitleInput.value = pbTitle;
-                }
-                if (pbSub) {
-                    photoboothSubtitleText = pbSub;
-                }
-
-                const newDateVal = document.getElementById('cfg-countdown-date').value;
-                if (newDateVal) {
-                    targetDate = new Date(newDateVal).getTime();
-                }
-
-                playMeowSound();
-                showToast("Semua pengaturan undangan berhasil diperbarui! 🐱✨");
-                setupModalEl.classList.add('hidden');
-            });
-        }
-
-        // Render & Download Gambar QRIS
-        function renderQrisCanvas(payloadText) {
-            const qrisCanvas = document.getElementById('qris-canvas');
-            if (!qrisCanvas || typeof QRious === 'undefined') return;
-            new QRious({
-                element: qrisCanvas,
-                size: 175,
-                level: 'M',
-                value: payloadText || '00020101021126570011ID.CO.BRI.WWW011893600002000000000002150000000000000005204549953033605802ID5923CAT WEDDING LEO & BELLA6007JAKARTA6304A1B2'
-            });
-        }
-
-        function downloadQrisImage() {
-            const qrisCustomImg = document.getElementById('qris-custom-img');
-            const qrisCanvas = document.getElementById('qris-canvas');
-            const link = document.createElement('a');
-            link.download = 'QRIS-Amplop-Pernikahan.png';
-            if (qrisCustomImg && !qrisCustomImg.classList.contains('hidden') && qrisCustomImg.src) {
-                link.href = qrisCustomImg.src;
-                link.target = '_blank';
-            } else if (qrisCanvas) {
-                link.href = qrisCanvas.toDataURL('image/png');
-            }
-            link.click();
-            showToast("Gambar QRIS berhasil diunduh!", "📲");
-        }
-
-        // Inisialisasi QRIS awal saat halaman dimuat
-        renderQrisCanvas(document.getElementById('cfg-qris-payload')?.value);
-
-        // FITUR WOW 1: HUJAN PAW CONFETTI & LOVE COUNTER
-        let loveCounter = 128;
         function triggerLoveConfetti() {
-            loveCounter++;
             const badge = document.getElementById('love-counter-badge');
-            if (badge) badge.textContent = loveCounter;
+            if (badge) badge.textContent = String((parseInt(badge.textContent, 10) || 128) + 1);
             playMeowSound();
-
-            const icons = ['🐾', '🐱', '💕', '🌸', '✨', '🧶'];
-            for (let i = 0; i < 26; i++) {
+            const icons = ['🐾', '💖', '🌸', '🐱', '✨'];
+            for (let i = 0; i < 18; i++) {
                 const el = document.createElement('div');
-                el.className = 'confetti-paw text-xl sm:text-2xl select-none';
-                el.textContent = icons[Math.floor(Math.random() * icons.length)];
-                el.style.left = `${Math.random() * 100}vw`;
-                el.style.animationDuration = `${2 + Math.random() * 2.2}s`;
-                el.style.animationDelay = `${Math.random() * 0.4}s`;
+                el.className = 'confetti-paw text-2xl select-none';
+                el.textContent = icons[i % icons.length];
+                el.style.left = `${Math.random() * 95}vw`;
+                el.style.animationDuration = `${1.8 + Math.random() * 1.5}s`;
                 document.body.appendChild(el);
-                setTimeout(() => el.remove(), 4500);
+                setTimeout(() => el.remove(), 3500);
             }
-            showToast("Terima kasih atas restu & cintanya! 🐾💕", "🎉");
+            showToast("Terima kasih atas restu & hujan paw-nya! 🐾💕", "💖");
         }
 
-        // FITUR WOW 3: MINI MEOW PIANO
         async function playCatPianoNote(note, label) {
             try {
                 await Tone.start();
                 const synth = new Tone.Synth({
                     oscillator: { type: 'triangle' },
-                    envelope: { attack: 0.04, decay: 0.18, sustain: 0.15, release: 0.35 }
+                    envelope: { attack: 0.04, decay: 0.18, sustain: 0.15, release: 0.3 }
                 }).toDestination();
-                const now = Tone.now();
-                synth.triggerAttack(note, now);
-                synth.frequency.exponentialRampToValueAtTime(Tone.Frequency(note).transpose(3), now + 0.15);
-                synth.triggerRelease(now + 0.35);
-                showToast(`${label} (${note})`, "🎹");
+                synth.triggerAttackRelease(note, '8n');
+                showToast(`${label} ♪`, '🎹');
             } catch (e) {}
         }
 
-        // FITUR WOW 4: DOWNLOAD VIP BOARDING PASS QR
-        function downloadVipTicket() {
-            const qrCanvas = document.getElementById('qr-canvas');
-            if (!qrCanvas) return;
-            const link = document.createElement('a');
-            link.download = 'VIP-Ticket-Cat-Wedding.png';
-            link.href = qrCanvas.toDataURL('image/png');
-            link.click();
-            showToast("E-Ticket VIP berhasil disimpan!", "🎟️");
+        // ====================================================================
+        // SISTEM SINKRONISASI STATE & SETUP STUDIO
+        // ====================================================================
+        function collectWeddingStateObject() {
+            return {
+                coupleTitle: document.getElementById('cfg-couple-title')?.value || 'Leo & Bella',
+                countdownDate: document.getElementById('cfg-countdown-date')?.value || '2026-12-20T08:00',
+                groomPhoto: document.getElementById('cfg-groom-photo-url')?.value || '',
+                groomName: document.getElementById('cfg-groom-name')?.value || 'Leonardo Pratama, S.Kom.',
+                groomIg: document.getElementById('cfg-groom-ig')?.value || '@leopratama.cat',
+                groomParents: document.getElementById('cfg-groom-parents')?.value || '',
+                groomBio: document.getElementById('cfg-groom-bio')?.value || '',
+                bridePhoto: document.getElementById('cfg-bride-photo-url')?.value || '',
+                brideName: document.getElementById('cfg-bride-name')?.value || 'Isabella Permata Sari, S.Ds.',
+                brideIg: document.getElementById('cfg-bride-ig')?.value || '@bellasari.art',
+                brideParents: document.getElementById('cfg-bride-parents')?.value || '',
+                brideBio: document.getElementById('cfg-bride-bio')?.value || '',
+                giftAddress: document.getElementById('cfg-gift-address')?.value || '',
+                musicMode: document.getElementById('cfg-music-mode')?.value || 'synth',
+                musicUrl: document.getElementById('cfg-music-url')?.value || '',
+                videoSource: document.getElementById('cfg-video-source')?.value || 'youtube',
+                videoUrl: document.getElementById('cfg-video-url')?.value || '',
+                videoCaption: document.getElementById('cfg-video-caption')?.value || '',
+                bank1Name: document.getElementById('cfg-bank1-name')?.value || 'BANK BCA',
+                bank1Num: document.getElementById('cfg-bank1-num')?.value || '8830129485',
+                qrisEnabled: document.getElementById('cfg-qris-enabled')?.checked ?? true,
+                qrisMerchant: document.getElementById('cfg-qris-merchant')?.value || 'CAT WEDDING LEO & BELLA',
+                qrisNmid: document.getElementById('cfg-qris-nmid')?.value || 'ID10202612208899',
+                qrisMode: document.getElementById('cfg-qris-mode')?.value || 'payload',
+                qrisPayload: document.getElementById('cfg-qris-payload')?.value || '',
+                qrisImageUrl: document.getElementById('cfg-qris-image-url')?.value || '',
+                closingTitle: document.getElementById('cfg-closing-title')?.value || 'Terima Kasih & Salam Hangat',
+                closingMessage: document.getElementById('cfg-closing-message')?.value || '',
+                closingFamilies: document.getElementById('cfg-closing-families')?.value || '',
+                weddingPrayer: document.getElementById('cfg-wedding-prayer')?.value || '',
+                pbTitle: document.getElementById('cfg-photobooth-title')?.value || 'The Wedding of Leo & Bella',
+                pbSubtitle: document.getElementById('cfg-photobooth-subtitle')?.value || '20 Desember 2026 • Purr-fect Day 🐾',
+                events: weddingEvents,
+                gallery: galleryItems.filter(g => !g.url.startsWith('blob:')),
+                loveStories: loveStoryItems,
+                rundown: rundownItems
+            };
         }
 
-        function generateGuestUrl() {
-            const baseUrl = window.location.origin + window.location.pathname;
-            const guestName = document.getElementById('share-guest-input').value.trim() || 'Tamu Spesial';
-            return `${baseUrl}?to=${encodeURIComponent(guestName)}&mode=guest`;
-        }
+        function applyWeddingStateToUI(state) {
+            if (!state) return;
 
-        function updateSharePreview() {
-            const guestName = document.getElementById('share-guest-input').value.trim() || 'Bapak/Ibu/Saudara/i';
-            const couple = document.getElementById('cfg-couple-title')?.value || 'Leo & Bella';
-            const link = generateGuestUrl();
-            const text = `Assalamu'alaikum Wr. Wb. 🐾\n\nKepada Yth. *${guestName}*,\nTanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir di acara pernikahan kami:\n\n🐱 *The Purr-fect Wedding of ${couple}* 🐱\n\nBuka undangan digital & klaim Tiket QR Anda di sini:\n${link}\n\nMerupakan suatu kehormatan bagi kami apabila Anda berkenan hadir. Meow & Terima kasih! 💕`;
-            document.getElementById('share-message-preview').value = text;
-        }
+            if (state.coupleTitle) {
+                document.getElementById('cover-couple-title').textContent = state.coupleTitle;
+                document.querySelector('footer p.font-serif').textContent = state.coupleTitle;
+                if (document.getElementById('cfg-couple-title')) document.getElementById('cfg-couple-title').value = state.coupleTitle;
+            }
+            if (state.countdownDate) {
+                targetDate = new Date(state.countdownDate).getTime();
+                if (document.getElementById('cfg-countdown-date')) document.getElementById('cfg-countdown-date').value = state.countdownDate;
+            }
 
-        function shareToPlatform(platform) {
-            const msg = document.getElementById('share-message-preview').value;
-            const link = generateGuestUrl();
-            if (platform === 'wa') {
-                window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
-            } else if (platform === 'tg') {
-                window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`, '_blank');
-            } else if (platform === 'ig') {
-                copyText(msg, 'Teks & Link Undangan (Siap ditempel di IG DM / Story)');
-                setTimeout(() => window.open('https://www.instagram.com/direct/inbox/', '_blank'), 800);
+            if (state.groomPhoto) {
+                document.getElementById('display-groom-photo').src = state.groomPhoto;
+                if (document.getElementById('cfg-groom-photo-url')) document.getElementById('cfg-groom-photo-url').value = state.groomPhoto;
+                if (document.getElementById('preview-setup-groom')) document.getElementById('preview-setup-groom').src = state.groomPhoto;
+            }
+            if (state.groomName) {
+                document.getElementById('display-groom-name').textContent = state.groomName;
+                if (document.getElementById('cfg-groom-name')) document.getElementById('cfg-groom-name').value = state.groomName;
+            }
+            if (state.groomParents) {
+                document.getElementById('display-groom-parents').textContent = state.groomParents;
+                if (document.getElementById('cfg-groom-parents')) document.getElementById('cfg-groom-parents').value = state.groomParents;
+            }
+            if (state.groomBio) {
+                document.getElementById('display-groom-bio').textContent = state.groomBio;
+                if (document.getElementById('cfg-groom-bio')) document.getElementById('cfg-groom-bio').value = state.groomBio;
+            }
+            if (state.groomIg) {
+                const handle = state.groomIg.startsWith('@') ? state.groomIg : `@${state.groomIg}`;
+                document.getElementById('display-groom-ig-text').textContent = handle;
+                document.getElementById('display-groom-ig-link').href = `https://instagram.com/${handle.replace('@', '')}`;
+                if (document.getElementById('cfg-groom-ig')) document.getElementById('cfg-groom-ig').value = handle;
+            }
+
+            if (state.bridePhoto) {
+                document.getElementById('display-bride-photo').src = state.bridePhoto;
+                if (document.getElementById('cfg-bride-photo-url')) document.getElementById('cfg-bride-photo-url').value = state.bridePhoto;
+                if (document.getElementById('preview-setup-bride')) document.getElementById('preview-setup-bride').src = state.bridePhoto;
+            }
+            if (state.brideName) {
+                document.getElementById('display-bride-name').textContent = state.brideName;
+                if (document.getElementById('cfg-bride-name')) document.getElementById('cfg-bride-name').value = state.brideName;
+            }
+            if (state.brideParents) {
+                document.getElementById('display-bride-parents').textContent = state.brideParents;
+                if (document.getElementById('cfg-bride-parents')) document.getElementById('cfg-bride-parents').value = state.brideParents;
+            }
+            if (state.brideBio) {
+                document.getElementById('display-bride-bio').textContent = state.brideBio;
+                if (document.getElementById('cfg-bride-bio')) document.getElementById('cfg-bride-bio').value = state.brideBio;
+            }
+            if (state.brideIg) {
+                const handle = state.brideIg.startsWith('@') ? state.brideIg : `@${state.brideIg}`;
+                document.getElementById('display-bride-ig-text').textContent = handle;
+                document.getElementById('display-bride-ig-link').href = `https://instagram.com/${handle.replace('@', '')}`;
+                if (document.getElementById('cfg-bride-ig')) document.getElementById('cfg-bride-ig').value = handle;
+            }
+
+            if (Array.isArray(state.events) && state.events.length > 0) {
+                weddingEvents = state.events;
+            }
+            renderEventsSection();
+
+            if (state.giftAddress) {
+                document.getElementById('display-gift-address').textContent = state.giftAddress;
+                if (document.getElementById('cfg-gift-address')) document.getElementById('cfg-gift-address').value = state.giftAddress;
+            }
+
+            if (state.bank1Name) {
+                document.getElementById('display-bank1-name').textContent = state.bank1Name;
+                if (document.getElementById('cfg-bank1-name')) document.getElementById('cfg-bank1-name').value = state.bank1Name;
+            }
+            if (state.bank1Num) {
+                document.getElementById('display-bank1-num').textContent = state.bank1Num;
+                if (document.getElementById('cfg-bank1-num')) document.getElementById('cfg-bank1-num').value = state.bank1Num;
+            }
+            if (typeof state.qrisEnabled === 'boolean') {
+                const qrisCard = document.getElementById('qris-gift-card');
+                if (qrisCard) qrisCard.style.display = state.qrisEnabled ? '' : 'none';
+                if (document.getElementById('cfg-qris-enabled')) document.getElementById('cfg-qris-enabled').checked = state.qrisEnabled;
+            }
+            if (state.qrisMerchant) {
+                document.getElementById('display-qris-merchant').textContent = state.qrisMerchant;
+                if (document.getElementById('cfg-qris-merchant')) document.getElementById('cfg-qris-merchant').value = state.qrisMerchant;
+            }
+            if (state.qrisNmid) {
+                document.getElementById('display-qris-nmid').textContent = state.qrisNmid.startsWith('NMID:') ? state.qrisNmid : `NMID: ${state.qrisNmid}`;
+                if (document.getElementById('cfg-qris-nmid')) document.getElementById('cfg-qris-nmid').value = state.qrisNmid;
+            }
+            if (state.qrisPayload && document.getElementById('cfg-qris-payload')) {
+                document.getElementById('cfg-qris-payload').value = state.qrisPayload;
+                renderQrisCanvas(state.qrisPayload);
+            }
+            const qrisCanvas = document.getElementById('qris-canvas');
+            const qrisCustomImg = document.getElementById('qris-custom-img');
+            if (state.qrisMode === 'gallery' && uploadedQrisImageUrl) {
+                qrisCanvas.classList.add('hidden');
+                qrisCustomImg.src = uploadedQrisImageUrl;
+                qrisCustomImg.classList.remove('hidden');
+            } else if (state.qrisMode === 'gdrive' && state.qrisImageUrl) {
+                qrisCanvas.classList.add('hidden');
+                qrisCustomImg.src = parseGoogleDriveDirectImage(state.qrisImageUrl);
+                qrisCustomImg.classList.remove('hidden');
             } else {
-                copyText(link, 'Tautan Khusus Tamu (?mode=guest)');
+                qrisCanvas.classList.remove('hidden');
+                qrisCustomImg.classList.add('hidden');
+            }
+
+            if (Array.isArray(state.gallery) && state.gallery.length > 0) {
+                galleryItems = state.gallery;
+            }
+            renderGallerySection();
+
+            if (Array.isArray(state.loveStories) && state.loveStories.length > 0) {
+                loveStoryItems = state.loveStories;
+            }
+            renderLoveStorySection();
+
+            if (state.videoSource && document.getElementById('cfg-video-source')) {
+                document.getElementById('cfg-video-source').value = state.videoSource;
+            }
+            if (state.videoUrl && document.getElementById('cfg-video-url')) {
+                document.getElementById('cfg-video-url').value = state.videoUrl;
+            }
+            if (state.videoCaption) {
+                document.getElementById('display-video-caption').textContent = state.videoCaption;
+                if (document.getElementById('cfg-video-caption')) document.getElementById('cfg-video-caption').value = state.videoCaption;
+            }
+            renderVideographySection();
+
+            if (state.closingTitle) {
+                document.getElementById('display-closing-title').textContent = state.closingTitle;
+                if (document.getElementById('cfg-closing-title')) document.getElementById('cfg-closing-title').value = state.closingTitle;
+            }
+            if (state.closingMessage) {
+                document.getElementById('display-closing-message').textContent = state.closingMessage;
+                if (document.getElementById('cfg-closing-message')) document.getElementById('cfg-closing-message').value = state.closingMessage;
+            }
+            if (state.closingFamilies) {
+                document.getElementById('display-closing-families').textContent = state.closingFamilies;
+                if (document.getElementById('cfg-closing-families')) document.getElementById('cfg-closing-families').value = state.closingFamilies;
+            }
+            if (state.weddingPrayer) {
+                document.getElementById('display-wedding-prayer').textContent = state.weddingPrayer;
+                if (document.getElementById('cfg-wedding-prayer')) document.getElementById('cfg-wedding-prayer').value = state.weddingPrayer;
+            }
+            if (state.pbTitle) {
+                const arTitleInput = document.getElementById('ar-frame-custom-title');
+                if (arTitleInput) arTitleInput.value = state.pbTitle;
+                if (document.getElementById('cfg-photobooth-title')) document.getElementById('cfg-photobooth-title').value = state.pbTitle;
+            }
+            if (state.pbSubtitle) {
+                photoboothSubtitleText = state.pbSubtitle;
+                if (document.getElementById('cfg-photobooth-subtitle')) document.getElementById('cfg-photobooth-subtitle').value = state.pbSubtitle;
             }
         }
 
-        // 3. SISTEM NOTIFIKASI TOAST (PENGGANTI ALERT)
+        function generateGuestUrl() {
+            const baseUrl = window.location.href.split('?')[0];
+            const guestName = document.getElementById('share-guest-input')?.value.trim() || 'Tamu Spesial';
+            const params = new URLSearchParams();
+            params.set('to', guestName);
+            params.set('mode', 'guest');
+            try {
+                const compactState = collectWeddingStateObject();
+                delete compactState.gallery;
+                const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(compactState))));
+                if (encoded.length < 3500) params.set('cfg', encoded);
+            } catch (e) {}
+            return `${baseUrl}?${params.toString()}`;
+        }
+
+        function updateSharePreview() {
+            const guestName = document.getElementById('share-guest-input')?.value.trim() || 'Tamu Spesial';
+            const coupleTitle = document.getElementById('cfg-couple-title')?.value || 'Leo & Bella';
+            const link = generateGuestUrl();
+            const previewBox = document.getElementById('share-message-preview');
+            if (previewBox) {
+                previewBox.value = `Assalamu'alaikum Wr. Wb.\nKepada Yth. ${guestName},\n\nTanpa mengurangi rasa hormat, kami mengundang Anda untuk hadir & memberikan doa restu pada pernikahan *${coupleTitle}* 🐾💕\n\nBuka undangan digital & fitur AR Photobooth di:\n${link}\n\nTerima kasih! 🐱✨`;
+            }
+        }
+
+        function shareToPlatform(platform) {
+            updateSharePreview();
+            const msg = document.getElementById('share-message-preview')?.value || '';
+            const link = generateGuestUrl();
+            if (platform === 'wa') {
+                window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+            } else if (platform === 'tg') {
+                window.open(`https://t.me/share/url?url=${encodeURIComponent(link)}&text=${encodeURIComponent(msg)}`, '_blank');
+            } else if (platform === 'ig') {
+                copyText(msg, 'Pesan & Link Undangan untuk IG');
+            } else {
+                copyText(link, 'Tautan Undangan Tamu');
+            }
+        }
+
+        async function testAndSyncSupabase() {
+            const sbUrl = document.getElementById('cfg-sb-url')?.value.trim();
+            const sbKey = document.getElementById('cfg-sb-key')?.value.trim();
+            const sbSlug = document.getElementById('cfg-sb-slug')?.value.trim() || 'leo-bella';
+            if (!sbUrl || !sbKey) {
+                showToast("Isi Project URL & Anon Key Supabase terlebih dahulu!", "⚠️");
+                return;
+            }
+            try {
+                supabaseClient = window.supabase.createClient(sbUrl, sbKey);
+                localStorage.setItem('cat_wedding_sb_creds', JSON.stringify({ sbUrl, sbKey, sbSlug }));
+                const { data, error } = await supabaseClient.from('wedding_settings').select('*').eq('slug', sbSlug).maybeSingle();
+                if (error) throw error;
+                document.getElementById('supabase-sync-badge').textContent = 'Terhubung ke Cloud Supabase ✓';
+                document.getElementById('supabase-sync-badge').className = 'px-2.5 py-0.5 rounded-full bg-green-100 text-green-800 font-bold text-[10px]';
+                if (data) {
+                    applyWeddingStateToUI({
+                        coupleTitle: data.couple_title,
+                        groomName: data.groom_name,
+                        groomPhoto: data.groom_photo_url,
+                        groomParents: data.groom_parents,
+                        groomBio: data.groom_cat_bio,
+                        groomIg: data.groom_instagram,
+                        brideName: data.bride_name,
+                        bridePhoto: data.bride_photo_url,
+                        brideParents: data.bride_parents,
+                        brideBio: data.bride_cat_bio,
+                        brideIg: data.bride_instagram,
+                        events: data.wedding_events,
+                        loveStories: data.love_stories,
+                        closingTitle: data.closing_title,
+                        closingMessage: data.closing_message,
+                        closingFamilies: data.closing_families,
+                        weddingPrayer: data.wedding_prayer
+                    });
+                    showToast("Data undangan berhasil dimuat dari Cloud Supabase!", "☁️");
+                } else {
+                    showToast("Terhubung ke Supabase! Klik Simpan untuk mengunggah pengaturan awal.", "☁️");
+                }
+            } catch (err) {
+                showToast("Gagal terhubung ke Supabase. Periksa URL/Key Anda.", "⚠️");
+            }
+        }
+
+        function switchSetupTab(tabId) {
+            ['tab-content', 'tab-media', 'tab-gallery', 'tab-modules', 'tab-share'].forEach(id => {
+                document.getElementById(id)?.classList.add('hidden');
+                const btn = document.getElementById(`btn-${id}`);
+                if (btn) btn.className = "flex-1 min-w-[95px] py-2 px-2 rounded-xl text-catEspresso transition cursor-pointer";
+            });
+            document.getElementById(tabId)?.classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            if (activeBtn) activeBtn.className = "flex-1 min-w-[95px] py-2 px-2 rounded-xl bg-catEspresso text-catGold transition cursor-pointer";
+            if (tabId === 'tab-share') updateSharePreview();
+        }
+
+        // EVENT LISTENER MODAL SETUP
+        const btnOpenSetup = document.getElementById('btn-open-setup');
+        const btnCloseSetup = document.getElementById('btn-close-setup');
+        const btnApplySetup = document.getElementById('btn-apply-setup');
+        const setupModal = document.getElementById('setup-modal');
+
+        if (btnOpenSetup && setupModal) {
+            btnOpenSetup.addEventListener('click', () => {
+                renderSetupEventsList();
+                renderSetupGalleryList();
+                renderSetupLoveStoryList();
+                updateSharePreview();
+                setupModal.classList.remove('hidden');
+            });
+        }
+        if (btnCloseSetup && setupModal) {
+            btnCloseSetup.addEventListener('click', () => setupModal.classList.add('hidden'));
+        }
+        if (btnApplySetup && setupModal) {
+            btnApplySetup.addEventListener('click', async () => {
+                const state = collectWeddingStateObject();
+                applyWeddingStateToUI(state);
+                try {
+                    localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(state));
+                } catch (e) {}
+
+                if (supabaseClient) {
+                    const sbSlug = document.getElementById('cfg-sb-slug')?.value.trim() || 'leo-bella';
+                    try {
+                        await supabaseClient.from('wedding_settings').upsert({
+                            slug: sbSlug,
+                            couple_title: state.coupleTitle,
+                            groom_name: state.groomName,
+                            groom_photo_url: state.groomPhoto,
+                            groom_parents: state.groomParents,
+                            groom_cat_bio: state.groomBio,
+                            groom_instagram: state.groomIg,
+                            bride_name: state.brideName,
+                            bride_photo_url: state.bridePhoto,
+                            bride_parents: state.brideParents,
+                            bride_cat_bio: state.brideBio,
+                            bride_instagram: state.brideIg,
+                            wedding_events: state.events,
+                            love_stories: state.loveStories,
+                            closing_title: state.closingTitle,
+                            closing_message: state.closingMessage,
+                            closing_families: state.closingFamilies,
+                            wedding_prayer: state.weddingPrayer
+                        }, { onConflict: 'slug' });
+                    } catch (e) {}
+                }
+
+                const musicMode = document.getElementById('cfg-music-mode')?.value;
+                const musicUrlInput = document.getElementById('cfg-music-url')?.value.trim();
+                const customAudio = document.getElementById('custom-bg-audio');
+                if (musicMode === 'url' && musicUrlInput && customAudio) {
+                    customAudio.src = musicUrlInput;
+                }
+                if (isPlayingMusic) startRomanticMusicBox();
+
+                setupModal.classList.add('hidden');
+                showToast("Semua pengaturan berhasil disimpan & diterapkan!", "🐾");
+            });
+        }
+
+        // INISIALISASI AWAL DARI URL / LOCALSTORAGE
+        (function initSavedState() {
+            if (sharedCfgParam) {
+                try {
+                    const decoded = JSON.parse(decodeURIComponent(escape(atob(sharedCfgParam))));
+                    applyWeddingStateToUI(decoded);
+                } catch (e) {}
+            } else {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY_STATE);
+                    if (saved) applyWeddingStateToUI(JSON.parse(saved));
+                } catch (e) {}
+            }
+            renderEventsSection();
+            renderGallerySection();
+            renderLoveStorySection();
+            renderVideographySection();
+            renderRundownSection();
+            renderQrisCanvas();
+        })();
+
+        // 3. SISTEM NOTIFIKASI TOAST
         function showToast(message, icon = "🐾") {
             const toast = document.getElementById('toast-box');
             document.getElementById('toast-msg').textContent = message;
@@ -2428,42 +2484,45 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
 
         // 10. FORMULIR RSVP, QR GENERATOR & BUKU TAMU
         let wishCounter = 2;
-        document.getElementById('rsvp-form').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const name = document.getElementById('input-name').value.trim();
-            const status = document.getElementById('input-status').value;
-            const pax = document.getElementById('input-pax').value;
-            const wish = document.getElementById('input-wish').value.trim();
+        const rsvpFormEl = document.getElementById('rsvp-form');
+        if (rsvpFormEl) {
+            rsvpFormEl.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('input-name').value.trim();
+                const status = document.getElementById('input-status').value;
+                const pax = document.getElementById('input-pax').value;
+                const wish = document.getElementById('input-wish').value.trim();
 
-            if (!name || !wish) return;
+                if (!name || !wish) return;
 
-            wishCounter++;
-            document.getElementById('wish-count').innerText = wishCounter;
-            const wishItem = document.createElement('div');
-            wishItem.className = "p-3.5 rounded-2xl bg-catCream/90 border border-catGold/30 text-xs animate-pulse";
-            wishItem.innerHTML = `
-                <div class="flex justify-between items-center mb-1">
-                    <span class="font-bold text-catEspresso">${name}</span>
-                    <span class="px-2 py-0.5 rounded-full bg-catTerracotta/20 text-catTerracotta font-semibold text-[10px]">${status} • ${pax}</span>
-                </div>
-                <p class="text-catEspresso/85">${wish}</p>
-            `;
-            document.getElementById('wishes-list').prepend(wishItem);
-            setTimeout(() => wishItem.classList.remove('animate-pulse'), 1500);
+                wishCounter++;
+                document.getElementById('wish-count').innerText = wishCounter;
+                const wishItem = document.createElement('div');
+                wishItem.className = "p-3.5 rounded-2xl bg-catCream/90 border border-catGold/30 text-xs animate-pulse";
+                wishItem.innerHTML = `
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-bold text-catEspresso">${name}</span>
+                        <span class="px-2 py-0.5 rounded-full bg-catTerracotta/20 text-catTerracotta font-semibold text-[10px]">${status} • ${pax}</span>
+                    </div>
+                    <p class="text-catEspresso/85">${wish}</p>
+                `;
+                document.getElementById('wishes-list').prepend(wishItem);
+                setTimeout(() => wishItem.classList.remove('animate-pulse'), 1500);
 
-            const qrBox = document.getElementById('qr-ticket-box');
-            qrBox.classList.remove('hidden');
-            document.getElementById('qr-guest-label').innerText = `${name} (${pax})`;
-            new QRious({
-                element: document.getElementById('qr-canvas'),
-                size: 140,
-                value: `CATWEDDING-LEOBELLA|${name}|${status}|${pax}`
+                const qrBox = document.getElementById('qr-ticket-box');
+                qrBox.classList.remove('hidden');
+                document.getElementById('qr-guest-label').innerText = `${name} (${pax})`;
+                new QRious({
+                    element: document.getElementById('qr-canvas'),
+                    size: 140,
+                    value: `CATWEDDING-LEOBELLA|${name}|${status}|${pax}`
+                });
+
+                playMeowSound();
+                showToast("Terima kasih! Tiket QR Check-in Anda siap digunakan.", "🎟️");
+                document.getElementById('input-wish').value = "";
             });
-
-            playMeowSound();
-            showToast("Terima kasih! Tiket QR Check-in Anda siap digunakan.", "🎟️");
-            document.getElementById('input-wish').value = "";
-        });
+        }
 
         // 11. ANIMASI 4D: SCROLL REVEAL & 3D PERSPECTIVE CARD TILT
         const observer = new IntersectionObserver((entries) => {
@@ -2492,9 +2551,10 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             });
         });
 
-        // 12. THREE.JS 4D SCENE (BOLA BENANG WOL, LONCENG & KEPALA KUCING 3D)
+        // 12. THREE.JS 4D SCENE
         window.onload = function() {
             const canvas = document.getElementById('bg-canvas-3d');
+            if (!canvas || typeof THREE === 'undefined') return;
             const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
