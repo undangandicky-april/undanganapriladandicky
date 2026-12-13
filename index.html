@@ -1158,9 +1158,9 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
         // ====================================================================
         // Cara mendapatkan di Dashboard Supabase:
         // Buka Project Settings (ikon gerigi) -> API -> Salin Project URL & anon public key
-        const DEFAULT_SUPABASE_URL = 'https://ygsdvtllgxcikvqkfqts.supabase.co';
-        const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_O35hI88_L1UhgoMjGqUQOQ_Tn05OziB';
-        const DEFAULT_WEDDING_SLUG = 'Dicky-April';
+        const DEFAULT_SUPABASE_URL = 'https://GANTI-DENGAN-PROJECT-ID-ANDA.supabase.co';
+        const DEFAULT_SUPABASE_ANON_KEY = 'GANTI-DENGAN-ANON-PUBLIC-KEY-ANDA';
+        const DEFAULT_WEDDING_SLUG = 'leo-bella';
 
         // 1. CEK PARAMETER URL
         const urlParams = new URLSearchParams(window.location.search);
@@ -1420,7 +1420,14 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             const rawUrl = document.getElementById('cfg-video-url')?.value.trim() || 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
 
             if (source === 'local' && uploadedVideographyUrl) {
-                wrapper.innerHTML = `<video src="${uploadedVideographyUrl}" controls class="w-full h-full object-cover"></video>`;
+                wrapper.innerHTML = `<video id="wedding-cinema-video" src="${uploadedVideographyUrl}" autoplay muted loop playsinline controls class="w-full h-full object-cover"></video>`;
+                const vidEl = document.getElementById('wedding-cinema-video');
+                if (vidEl) {
+                    vidEl.play().catch(() => {});
+                    vidEl.addEventListener('volumechange', () => {
+                        if (!vidEl.muted && isPlayingMusic) toggleMusic();
+                    });
+                }
                 return;
             }
 
@@ -1431,11 +1438,11 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
                 return;
             }
 
-            // YouTube
+            // YouTube Autoplay (menggunakan mute=1 & loop=1 agar diizinkan kebijakan autoplay semua browser HP/Desktop)
             let ytId = 'dQw4w9WgXcQ';
             const ytMatch = rawUrl.match(/(?:v=|\/embed\/|youtu\.be\/|\/shorts\/)([a-zA-Z0-9_-]{11})/);
             if (ytMatch) ytId = ytMatch[1];
-            wrapper.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+            wrapper.innerHTML = `<iframe id="wedding-cinema-iframe" src="https://www.youtube.com/embed/${ytId}?autoplay=1&mute=1&loop=1&playlist=${ytId}&playsinline=1&rel=0" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
         }
 
         function renderRundownSection() {
@@ -2520,6 +2527,14 @@ Atas kehadiran, perhatian, dan doa tulus yang diberikan, kami beserta seluruh ke
             
             playMeowSound();
             startRomanticMusicBox();
+
+            // Pastikan Cinema & Videografi otomatis mulai berjalan setelah tirai dibuka
+            const localVid = document.getElementById('wedding-cinema-video');
+            if (localVid) {
+                localVid.play().catch(() => {});
+            } else {
+                renderVideographySection();
+            }
         });
 
         // 7. JEJAK KAKI KUCING INTERAKTIF SAAT SENTUH / KLIK LAYAR
